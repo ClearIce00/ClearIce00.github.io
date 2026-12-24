@@ -1,0 +1,57 @@
+---
+import { ArrowUpRight, CalendarDays } from "lucide-astro";
+import { topics, link, notes, tools } from "../content";
+import Icon from "./Icon.astro";
+const { mode = "notes", limit = 100 } = Astro.props;
+---
+
+{
+  mode === "notes" ? (
+    <div class="notes">
+      {notes.slice(0, limit).map((n) => (
+        <a
+          class="note"
+          data-topic={n.topic}
+          href={link(n)}
+          target={n.url ? "_blank" : undefined}
+          rel={n.url ? "noopener noreferrer" : undefined}
+        >
+          <div class:list={["cover", n.icon]}>
+            <Icon name={n.icon} size={50} />
+          </div>
+          <div class="copy">
+            <h3>
+              {n.title}
+              {n.url && <ArrowUpRight size={18} />}
+            </h3>
+            <p>{n.intro}</p>
+            <div class="meta">
+              <span class={topics[n.topic].tone}>{topics[n.topic].name}</span>
+              {n.date ? (
+                <time>
+                  <CalendarDays size={14} />
+                  {n.date}
+                </time>
+              ) : (
+                <small>飞书外链</small>
+              )}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <div class="tools">
+      {tools.slice(0, limit).map(([name, desc, icon, url]) => (
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          <Icon name={icon} />
+          <div>
+            <strong>{name}</strong>
+            <p>{desc}</p>
+          </div>
+          <ArrowUpRight size={17} />
+        </a>
+      ))}
+    </div>
+  )
+}

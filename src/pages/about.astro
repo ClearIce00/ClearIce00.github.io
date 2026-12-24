@@ -1,0 +1,22 @@
+---
+import Layout from "../components/Layout.astro";
+import { profile } from "../content";
+import { ArrowUpRight } from "lucide-astro";
+---
+
+<Layout title="关于我"
+  ><article>
+    <div class="about"></div><h1>你好，我是 ClearIce</h1>
+    <p>
+      我在这里记录用 AI
+      写代码、读资料、整理笔记的过程。每篇文章都从一个具体问题开始，尽量把步骤和容易卡住的地方写清楚。
+    </p>
+    <p>
+      如果你第一次来，可以从<a href="/notes/">知识库</a
+      >挑一个感兴趣的主题，也可以在<a href="/tools/">工具箱</a
+      >找到这些笔记提到的产品。
+    </p>
+    <a class="primary" href={profile.github} target="_blank" rel="noopener"
+      >我的 GitHub <ArrowUpRight size={17} /></a>
+  </article></Layout
+>

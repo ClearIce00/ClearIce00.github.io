@@ -1,0 +1,134 @@
+---
+import {
+  Search,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  ArrowUpRight,
+  ArrowRight,
+} from "lucide-astro";
+import Icon from "./Icon.astro";
+import { notes, profile, link, tools, topics } from "../content";
+import "../style.css";
+const { title = "", desc = profile.bio } = Astro.props;
+const nav = [
+  ["首页", "/"],
+  ["知识库", "/notes/"],
+  ["工具箱", "/tools/"],
+  ["关于我", "/about/"],
+];
+const results = [
+  ...notes.map((n) => [
+    n.title,
+    topics[n.topic].name,
+    n.icon,
+    link(n),
+    n.intro,
+  ]),
+  ...tools.map(([name, d, i, url]) => [name, "工具箱", i, url, d]),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    /><meta name="description" content={desc} />
+    <link rel="icon" href="/logo.svg" /><title>
+      {title ? title + " · " : ""}{profile.name} 的 AI 知识库
+    </title>
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("clear-theme") || "light";
+      } catch {}
+    </script>
+  </head><body>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="logo"
+          ><img src="/logo.svg" width="37" alt="" />ClearIce</a
+        >
+        <nav id="navigation">
+          {
+            nav.map(([text, url]) => (
+              <a
+                href={url}
+                aria-current={
+                  (
+                    url === "/"
+                      ? Astro.url.pathname === "/"
+                      : Astro.url.pathname.startsWith(url)
+                  )
+                    ? "page"
+                    : undefined
+                }
+              >
+                {text}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="actions">
+          <button data-search class="search" aria-label="搜索笔记和工具"
+            ><Search size={17} /><span>搜索内容</span><kbd>⌘ K</kbd></button
+          >
+          <button id="theme" aria-label="切换深浅色" title="切换深浅色"
+            ><Moon size={20} /><Sun size={21} /></button
+          ><i></i><a
+            href={profile.github}
+            aria-label="GitHub 主页"
+            target="_blank"
+            rel="noopener"><Icon name="github" size={21} /></a
+          ><button
+            id="menu"
+            aria-label="导航菜单"
+            aria-expanded="false"
+            aria-controls="navigation"><Menu size={23} /></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap">
+      <span>© {new Date().getFullYear()} ClearIce</span><a
+        href={profile.github}
+        target="_blank"
+        rel="noopener">GitHub <ArrowUpRight size={15} /></a>
+    </footer>
+    <dialog aria-label="搜索知识库">
+      <form method="dialog">
+        <Search size={22} /><input
+          id="query"
+          placeholder="搜索笔记、工具和分类…"
+          type="search"
+          aria-label="输入关键词"
+          autofocus
+          autocomplete="off"
+        /><button aria-label="关闭搜索"><X size={22} /></button>
+      </form>
+      <div class="matches">
+        {
+          results.map(([name, label, icon, url, desc]) => (
+            <a
+              data-text={name + label + desc}
+              href={url}
+              target={url.startsWith("https:") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+            >
+              <small>{label}</small>
+              {url.startsWith("https:") ? (
+                <ArrowUpRight size={17} />
+              ) : (
+                <ArrowRight size={17} />
+              )}
+            </a>
+          ))
+        }<p hidden>没找到相关内容，换个关键词试试。</p>
+      </div>
+    </dialog>
+    <script src="../ui.ts"></script>
+  </body>
+</html>

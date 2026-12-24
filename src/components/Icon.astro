@@ -1,0 +1,34 @@
+---
+import { NotebookTabs } from "lucide-astro";
+import openai from "@lobehub/icons-static-svg/icons/openai.svg?url";
+import claude from "@lobehub/icons-static-svg/icons/claude-color.svg?url";
+import gemini from "@lobehub/icons-static-svg/icons/gemini-color.svg?url";
+import codex from "@lobehub/icons-static-svg/icons/codex-color.svg?url";
+import github from "@lobehub/icons-static-svg/icons/github.svg?url";
+import cursor from "@lobehub/icons-static-svg/icons/cursor.svg?url";
+import deepseek from "@lobehub/icons-static-svg/icons/deepseek-color.svg?url";
+const icons: Record<string, string> = {
+  openai,
+  github,
+  cursor,
+  "codex-color": codex,
+  "claude-color": claude,
+  "gemini-color": gemini,
+  "deepseek-color": deepseek,
+};
+const { name, size = 26 } = Astro.props;
+---
+
+{
+  icons[name] ? (
+    <img
+      alt=""
+      width={size}
+      height={size}
+      class:list={["brand", name]}
+      src={icons[name]}
+    />
+  ) : (
+    <NotebookTabs size={size} color="#6568d3" />
+  )
+}

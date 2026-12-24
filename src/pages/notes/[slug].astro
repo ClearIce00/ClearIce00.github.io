@@ -1,0 +1,45 @@
+---
+import Layout from "../../components/Layout.astro";
+import { notes, topics } from "../../content";
+import { ArrowLeft } from "lucide-astro";
+export function getStaticPaths() {
+  return notes
+    .filter((note) => note.slug)
+    .map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+const { note } = Astro.props;
+const topicUrl = "/notes/?topic=" + note.topic;
+---
+
+<Layout title={note.title} desc={note.intro}>
+  <article>
+    <a class="back" href="/notes/"><ArrowLeft size={16} />知识库</a>
+    <h1>{note.title}</h1>
+    <div class="meta">
+      <a href={topicUrl}>{topics[note.topic].name}</a> · {note.date}
+    </div>
+    {
+      note.sections.map((part) => (
+        <section>
+          <h2>{part[0]}</h2>
+          <p>{part[1]}</p>
+          {part[2] && <blockquote>{part[2]}</blockquote>}
+        </section>
+      ))
+    }
+    {
+      note.slug === "chatgpt-plus" && (
+        <p class="refs">
+          参考：
+          <a href="https://help.openai.com/en/articles/7947663-chatgpt-supported-countries">
+            OpenAI 支持的地区
+          </a>{" "}
+          ·{" "}
+          <a href="https://support.google.com/googleplay/answer/7431675?hl=zh-Hans">
+            Google Play 地区设置
+          </a>
+        </p>
+      )
+    }
+  </article>
+</Layout>

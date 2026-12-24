@@ -1,0 +1,31 @@
+---
+import Layout from "../../components/Layout.astro";
+import Lists from "../../components/Lists.astro";
+import { topics } from "../../content";
+---
+
+<Layout title="知识库"
+  ><div class="inner">
+    <h1>知识库</h1><div class="filters">
+      {
+        ["全部", ...topics.map((t) => t.name)].map((label, i) => (
+          <a href={i === 0 ? "/notes/" : "/notes/?topic=" + (i - 1)}>{label}</a>
+        ))
+      }
+    </div><Lists />
+  </div></Layout
+>
+<script>
+  const key = new URLSearchParams(location.search).get("topic");
+  const filters = document.querySelectorAll(".filters a");
+  const active =
+    key !== null && /^\d+$/.test(key) && +key < filters.length - 1
+      ? +key + 1
+      : 0;
+  filters[active].setAttribute("aria-current", "page");
+  document
+    .querySelectorAll<HTMLElement>(".note")
+    .forEach(
+      (a) => (a.hidden = !!active && Number(a.dataset.topic) !== active - 1),
+    );
+</script>
