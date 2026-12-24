@@ -24,8 +24,12 @@ const page = notes.slice(0, limit);
           target={n.url ? "_blank" : undefined}
           rel={n.url ? "noopener noreferrer" : undefined}
         >
-          <div class:list={["cover", n.icon]}>
-            <Icon name={n.icon} size={50} />
+          <div class:list={["cover", n.image ? "has-image" : n.icon]}>
+            {n.image ? (
+              <img src={n.image} alt="" loading="lazy" decoding="async" />
+            ) : (
+              <Icon name={n.icon} size={50} />
+            )}
           </div>
           <div class="copy">
             <h3>

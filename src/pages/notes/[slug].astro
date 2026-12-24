@@ -20,6 +20,16 @@ const urlPattern = /(https?:\/\/[^\s\u3000-\u303f\uff00-\uffef]+)/g;
     <div class="meta">
       <a href={topicUrl}>{topics[note.topic].name}</a> · No.{String(no).padStart(2, "0")} · {note.date}
     </div>
+    {note.image && (
+      <figure class="shot">
+        <img
+          src={note.image}
+          alt={`${note.title} 配图`}
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    )}
     {
       note.sections.map((part) => (
         <section>

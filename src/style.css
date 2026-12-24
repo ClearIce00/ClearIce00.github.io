@@ -597,6 +597,21 @@ h2 svg {
 .cover.book {
   --tone: var(--violet);
 }
+.cover.has-image {
+  --tone: var(--violet);
+  background: #0d1117;
+  border-color: color-mix(in srgb, var(--violet) 32%, var(--line));
+}
+.cover.has-image:after,
+.cover.has-image:before {
+  display: none;
+}
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
 .lucide-notebook-tabs {
   color: var(--violet);
 }
@@ -716,6 +731,18 @@ blockquote {
 }
 article p a {
   overflow-wrap: anywhere;
+}
+.shot {
+  margin: 26px 0 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--violet) 32%, var(--line));
+  background: #0d1117;
+  box-shadow: 0 10px 26px #0508145c;
+}
+.shot img {
+  width: 100%;
+  height: auto;
 }
 blockquote {
   background: var(--tint);
