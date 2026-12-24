@@ -34,7 +34,7 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
-    title: "Freefall：可用任意模型驱动的开源语音与屏幕代理",
+    title: "01｜Freefall：可用任意模型驱动的开源语音与屏幕代理",
     topic: 2,
     icon: "github",
     date: "2026-12-24",
@@ -44,28 +44,28 @@ const local: Note[] = [
     sections: [
       [
         "项目速览",
-        "Freefall 是一个运行在桌面的开源语音与屏幕代理，定位为 OpenAI Skydive 的开源替代：你开口说出想做的事，它一边观察屏幕，一边自己移动鼠标、敲键盘完成操作。项目主语言为 Python，macOS 端用 Swift 与 SwiftUI 构建原生菜单栏应用，采用 MIT 许可证，支持 macOS、Windows 和 Linux（后两者为预览版）。截至 2026-12-24，仓库共获得 42,328 Star、7,068 Fork，创建于 2026-12-15，最近推送时间为 2026-12-24，迭代非常活跃。仓库地址：https://github.com/walidboulanouar/freefall",
+        "　　仓库地址：https://github.com/walidboulanouar/freefall，Freefall 是一个运行在桌面的开源语音与屏幕代理，定位为 OpenAI Skydive 的开源替代：你开口说出想做的事，它一边观察屏幕，一边自己移动鼠标、敲键盘完成操作，解决的是桌面操作需要手动逐步点击、而现有 computer-use 工具又常被单一模型厂商绑定的问题。项目主语言为 Python，macOS 端使用 Swift 与 SwiftUI 构建原生菜单栏应用，Windows 与 Linux 客户端使用 Rust，采用 MIT 许可证；截至 2026-12-24，仓库共获得 42,362 Star、7,069 Fork，创建于 2026-12-15，最近推送时间为 2026-12-24。作者 Walid Boulanouar（GitHub @walidboulanouar）常驻法国巴黎，个人简介写着「Building agents more than you can count」，目前有 381 个公开仓库、1,528 名关注者，2020 年加入 GitHub，个人站点为 ayautomate.com。",
         "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks.",
       ],
       [
         "亮点一：边听边做的流式执行架构",
-        "Freefall 同时接入屏幕画面和语音两路输入：屏幕流只在画面变化时发送并附带时间戳，语音在说话过程中就会被逐段识别，请求一说完代理立即开始行动。规划模型每写出一行命令（如 click、type、press、drag、scroll）就立刻交给执行器运行，而不是等整段计划生成完毕。至于「这句话是不是对我说的、这一步完成了吗、这个动作有没有风险、计划是否过期」这类快速判断，会交给一个专门的决策模型处理，让大模型只专注于规划。",
-        "The planner writes one command per line (click, type, press, drag, scroll, ...) and each line runs the moment it is complete.",
+        "　　和常见的「先截图、等完整计划、再批量执行」的 computer-use 代理不同，Freefall 把一次任务拆成了边听边做的流式管线：屏幕流只在画面变化时发送并附带时间戳，语音在说话过程中就被逐段识别，规划模型每写出一行命令（click、type、press、drag、scroll 等）就立刻交给执行器运行，而不是等整段计划生成完再动手。它还单独拆出一个快速决策模型，负责「这句话是不是对我说的、这一步完成了吗、这个动作有没有风险、计划是否过期」这类高频判断，让大模型只专注规划；安全闸门在每条命令到达时同步检查风险，因此确认流程不会卡住流式执行。对于滚动、切换标签、缩放、点击、输入、打开 Safari 等高频动作，Freefall 内置了无需调用模型的即时命令，约 1 毫秒即可执行，超出命令语法的请求才交给模型——这套「流式逐行执行 + 快速决策模型 + 本地即时命令」的组合，是它区别于多数先截图后规划工具的关键。",
+        "Commands run as they stream. The planner writes one command per line (click, type, press, drag, scroll, ...) and each line runs the moment it is complete.",
       ],
       [
-        "亮点二：任意模型接入与本地语音",
-        "它不绑定任何一家模型厂商：用一条 vendor:model 字符串就能指定规划模型，支持 OpenAI、Anthropic、Google Gemini、OpenRouter、Ollama、LM Studio、vLLM 以及任何 OpenAI 兼容服务，也可以用已登录的 Codex CLI 直接走 ChatGPT 套餐而无需 API Key，所有适配器都只是轻量的 HTTP 客户端。隐私方面，开启 --stt whisper-local 后语音转文字在 127.0.0.1 的本地 Whisper 服务上完成，其他主机、重定向和代理请求都会被拒绝。此外，滚动、切换标签、缩放、点击、输入、打开 Safari 等高频指令无需调用模型，约 1 毫秒内即可执行。",
-        "One vendor:model string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server.",
+        "亮点二：任意模型接入与本地优先的安全边界",
+        "　　第二个核心特色是彻底的模型无关架构与本地优先的安全边界：Freefall 不绑定任何模型厂商，用一条 vendor:model 字符串就能指定规划模型，支持 OpenAI、Anthropic、Google Gemini、OpenRouter、DeepSeek、Ollama、LM Studio、vLLM 以及任何 OpenAI 兼容服务；如果已经登录 Codex CLI，还可以直接用 chatgpt: 走 ChatGPT 套餐而无需 API Key，所有适配器都是轻量的 HTTP 客户端而不是厂商 SDK。隐私方面，使用 --stt whisper-local 或在设置中开启「Voice stays on this Mac」后，语音转文字会在 127.0.0.1 的本地 Whisper 服务上完成，其他主机、重定向和代理请求都会被拒绝；它会在发送任何画面之前明确列出哪些托管服务会看到屏幕与语音并征得同意，密码框内容永远不读取。此外，每条动作都必须经过同一条安全闸门：发送、删除、支付或输入密码前征求确认，默认以后台模式运行，一秒内连按两次 Esc 可随时停止，命令行不加 --live 时始终保持演练模式；它还提供 freefall mcp，让 Claude Code、Codex、Cursor 等其他代理通过同一套安全闸门观察屏幕和下发指令。",
+        "One vendor:model string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. Or your ChatGPT plan, with no API key, through the Codex CLI you already signed in with. No vendor SDKs; every adapter is a thin HTTP client.",
       ],
       [
         "快速上手",
-        "Mac 用户可以在终端执行一行官方安装命令，脚本会先校验 SHA-256 再安装且无需 sudo；也可以从源码构建，需要命令行工具、Python 3.11+ 或 uv。首次运行可先选 Demo 模型做无密钥演练，再接上自己的模型并授予屏幕录制、辅助功能和麦克风权限，默认按住 Control 加空格说话。想自己编译或调试命令行，可先跑 freefall doctor 检查权限与模型配置，再用 dry-run 模式预览每一步会触发的操作。",
+        "　　仓库按大脑、客户端与协议分层：src/freefall/ 是 Python 编写的 brain，包含 CLI 入口 cli.py、规划循环 brain/loop.py 与提示词 brain/prompt.py、决策模型 decide/、模型适配器 providers/、屏幕采集 capture/、语音输入 audio/、安全闸门 safety/gate.py、动作执行器 act/executor.py、本地 WebSocket 服务 server/session.py 与 MCP 服务 mcp/；app/ 是 macOS 菜单栏应用与无界面客户端（Swift/SwiftUI，核心状态在 Sources/FreefallApp/AppState.swift），clients/ 是 Rust 实现的跨平台客户端与共享协议层（核心执行逻辑在 clients/core/src/runner.rs），protocol/ 存放 WebSocket 协议规范，tests/ 覆盖离线测试。README 给出的 macOS 一行安装命令如下，脚本会先校验 SHA-256 且无需 sudo；也可以从源码构建：先执行 git clone https://github.com/walidboulanouar/freefall && cd freefall，再执行 make app（会在 .venv 中装好 Python brain 并生成 Freefall.app）和 open app/build/Freefall.app。首次启动可以先点「See it work first」运行无需模型和密钥的演练，或终端执行 make demo 做离线演练、make doctor 检查缺失的权限与配置；想接入真实模型时，在弹窗里选模型并粘贴 Key（保存在登录钥匙串），或先用 freefall run --dry-run --text \"search for Jev in the browser\" --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna 在终端预览它准备执行的步骤。",
         "curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh",
       ],
       [
-        "适合谁与注意事项",
-        "Freefall 适合希望让 AI 直接代操作桌面、又不愿被单一模型厂商绑定的用户。需要注意：当前 0.3.0 正式版要求 macOS 14 及以上且仅支持 Apple Silicon，Intel Mac 不受支持，Windows 的 MSI 安装包尚未签名，Windows 与 Linux 均处于预览阶段。安全上，应用默认以后台模式运行，只在发送、删除、支付或输入密码前征求确认，一秒内连按两次 Esc 可随时停止，命令行不加 --live 时始终保持演练模式；它还提供 MCP 服务，让 Claude Code、Codex、Cursor 等其他代理通过同一套安全闸门查看屏幕和下发指令。",
-        "freefall mcp lets other agents (Claude Code, Codex, Cursor) watch the screen, start tasks and send commands through the same safety gate.",
+        "适合谁 / 注意事项",
+        "　　Freefall 适合希望让 AI 直接代操作桌面、又不愿被单一模型厂商绑定的用户，也适合想通过 MCP 让 Claude Code、Codex、Cursor 等代理获得屏幕观察与操作能力的开发者。需要注意：截至 2026-12-24 最新版本为 0.3.1（0.3.0 的修复版），macOS 端要求 macOS 14 及以上且仅支持 Apple Silicon，Intel Mac 不受支持；macOS 应用尚未使用 Apple Developer ID 签名，首次从 DMG 打开需在「系统设置 → 隐私与安全性」里点击「仍要打开」，而一行安装脚本会先校验 SHA-256 并清除隔离标记来跳过这一步。Windows 的 MSI 安装包尚未签名，Windows 与 Linux 目前均为预览版；Live 模式也仍是预览功能，README 说明 OpenAI Realtime 后端尚未对真实 API 运行验证。安全上，应用默认以后台模式运行，只在发送、删除、支付或输入密码前征求确认，一秒内连按两次 Esc 可随时停止，命令行不加 --live 时始终保持演练模式；开启 Live 模式会把语音和整块屏幕持续发送给实时模型，敏感场景建议关闭或改用 Private 模式。",
+        "The app acts in Background mode by default and asks only before sending, deleting, paying or entering a password. Esc twice stops everything. The command line stays dry-run unless you pass --live.",
       ],
     ],
   },

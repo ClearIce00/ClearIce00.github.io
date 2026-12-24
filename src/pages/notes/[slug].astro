@@ -10,6 +10,7 @@ export function getStaticPaths() {
 const { note } = Astro.props;
 const topicUrl = "/notes/?topic=" + note.topic;
 const no = notes.filter((n) => n.topic === note.topic).indexOf(note) + 1;
+const urlPattern = /(https?:\/\/[^\s\u3000-\u303f\uff00-\uffef]+)/g;
 ---
 
 <Layout title={note.title} desc={note.intro}>
@@ -23,7 +24,13 @@ const no = notes.filter((n) => n.topic === note.topic).indexOf(note) + 1;
       note.sections.map((part) => (
         <section>
           <h2>{part[0]}</h2>
-          <p>{part[1]}</p>
+          <p>{part[1].split(urlPattern).map((text) =>
+              /^https?:\/\//.test(text) ? (
+                <a href={text} target="_blank" rel="noopener noreferrer">{text}</a>
+              ) : (
+                text
+              ),
+            )}</p>
           {part[2] && <blockquote>{part[2]}</blockquote>}
         </section>
       ))

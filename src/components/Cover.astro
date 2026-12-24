@@ -4,7 +4,9 @@ import { notes, topics, link } from "../content";
 import Icon from "./Icon.astro";
 const hotTopic = topics.findIndex((t) => t.name === "热门项目推荐");
 const hot = notes.find((n) => n.topic === hotTopic);
-const no = hot ? notes.filter((n) => n.topic === hot.topic).indexOf(hot) + 1 : 0;
+const projectName = hot
+  ? hot.title.split("：")[0].replace(/^\d+\s*[｜|·-]\s*/, "")
+  : "";
 ---
 
 {
@@ -19,7 +21,6 @@ const no = hot ? notes.filter((n) => n.topic === hot.topic).indexOf(hot) + 1 : 0
         <span class="feature-tag">
           <Flame size={14} />
           {topics[hot.topic].name} · 最新一期
-          <b>{String(no).padStart(2, "0")}</b>
         </span>
         <h2>{hot.title}</h2>
         <p>{hot.intro}</p>
@@ -32,7 +33,7 @@ const no = hot ? notes.filter((n) => n.topic === hot.topic).indexOf(hot) + 1 : 0
         <div class="feature-shot">
           <img
             src={hot.image}
-            alt={`${hot.title.split("：")[0]} 项目 README 截图`}
+            alt={`${projectName} 项目 README 截图`}
             loading="eager"
             decoding="async"
           />

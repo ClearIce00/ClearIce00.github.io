@@ -714,6 +714,9 @@ blockquote {
   line-height: 1.95;
   margin: 16px 0 24px;
 }
+article p a {
+  overflow-wrap: anywhere;
+}
 blockquote {
   background: var(--tint);
   border-left: 3px solid var(--accent);
