@@ -388,17 +388,76 @@ aside .tools,
   min-width: 0;
 }
 .cover-banner {
+  position: relative;
+  isolation: isolate;
   margin: 0 0 24px;
-  aspect-ratio: 2035 / 593;
+  aspect-ratio: 1200 / 350;
   border-radius: 15px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--violet) 29%, var(--line));
   overflow: hidden;
+  background:
+    radial-gradient(circle, #8585e342 0.75px, transparent 1px) center / 16px
+      16px,
+    radial-gradient(
+      ellipse at 18% 15%,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 82% 85%,
+      color-mix(in srgb, var(--violet) 18%, transparent),
+      transparent 50%
+    ),
+    var(--banner);
 }
-.cover-banner img {
+.cover-art {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+}
+.cover-art .cv-s0 {
+  fill: var(--accent);
+  opacity: 0.78;
+}
+.cover-art .cv-s1 {
+  fill: var(--violet);
+  opacity: 0.68;
+}
+.cover-art .cv-s2 {
+  fill: var(--pink);
+  opacity: 0.58;
+}
+.cover-art .cv-spark {
+  fill: var(--violet);
+}
+.cover-art .cv-stop-a {
+  stop-color: var(--accent);
+}
+.cover-art .cv-stop-b {
+  stop-color: var(--violet);
+}
+.cover-art .cv-stop-c {
+  stop-color: var(--pink);
+}
+.cover-art .cv-hor-a {
+  stop-color: var(--accent);
+}
+.cover-art .cv-orbit-lines {
+  stroke: var(--violet);
+  stroke-width: 1;
+  opacity: 0.26;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-art .cv-beacon {
+    animation: cover-pulse 3.6s ease-in-out infinite alternate;
+  }
+  @keyframes cover-pulse {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 aside {
   width: 29.5%;
