@@ -1,6 +1,7 @@
 ---
 import Layout from "../components/Layout.astro";
 import Lists from "../components/Lists.astro";
+import Orbit from "../components/Orbit.astro";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,30 +15,28 @@ import { profile, topics } from "../content";
 
 <Layout>
   <section class="hero">
-    <div class="eyebrow"><b></b> 个人 AI 知识库</div>
-    <h1>你好，我是 <em>ClearIce</em></h1>
+    <Orbit />
+    <div class="eyebrow"><b aria-hidden="true">//</b> 个人 AI 知识库</div>
+    <h1>你好，我是 <em>{profile.name}</em></h1>
     <p>{profile.bio}</p>
     <div class="links">
       <a class="primary" href="/notes/"><BookOpen size={18} />浏览知识库</a><a
-        href="/about/">关于我 <ArrowUpRight size={17} /></a>
+        href="/about/">关于我 <ArrowUpRight size={17} /></a
+      >
     </div>
   </section>
   <section class="topics" aria-label="按分类浏览">
     {
       topics.map(({ icon: Art, name, tone, detail }, i) => (
-        <a href={"/notes/?topic=" + i}>
-          <>
-            <span class={tone}>
-              <Art size={25} />
-            </span>
-            <div>
-              <>
-                <h3>{name}</h3>
-                <p>{detail}</p>
-              </>
-            </div>
-            <ChevronRight size={17} />
-          </>
+        <a href={"/notes/?topic=" + i} class={tone}>
+          <span class={tone}>
+            <Art size={25} />
+          </span>
+          <div>
+            <h3>{name}</h3>
+            <p>{detail}</p>
+          </div>
+          <ChevronRight size={17} />
         </a>
       ))
     }
@@ -46,13 +45,15 @@ import { profile, topics } from "../content";
     <section>
       <div class="head">
         <h2><Clock3 />最新笔记</h2><a href="/notes/"
-          >查看全部 <ArrowRight size={16} /></a>
+          >查看全部 <ArrowRight size={16} /></a
+        >
       </div><Lists limit={4} />
     </section>
     <aside>
       <div class="head">
         <h2><Boxes />常用工具</h2><a href="/tools/"
-          >全部工具 <ArrowRight size={16} /></a>
+          >全部工具 <ArrowRight size={16} /></a
+        >
       </div><Lists mode="tools" limit={6} />
     </aside>
   </div>

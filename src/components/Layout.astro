@@ -31,7 +31,7 @@ const results = [
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="utf-8" /><meta
       name="viewport"
@@ -42,16 +42,16 @@ const results = [
     </title>
     <script is:inline>
       try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("clear-theme") || "light";
+        if (localStorage.getItem("clear-theme") === "light")
+          document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
   </head><body>
     <header>
       <div class="wrap bar">
-        <a href="/" class="logo"
-          ><img src="/logo.svg" width="37" alt="" />ClearIce</a
-        >
+        <a href="/" class="logo">
+          <img src="/logo.svg" width="36" alt="" />{profile.name}
+        </a>
         <nav id="navigation">
           {
             nav.map(([text, url]) => (
@@ -93,7 +93,7 @@ const results = [
     </header>
     <main class="wrap"><slot /></main>
     <footer class="wrap">
-      <span>© {new Date().getFullYear()} ClearIce</span><a
+      <span>© {new Date().getFullYear()} {profile.name}</span><a
         href={profile.github}
         target="_blank"
         rel="noopener">GitHub <ArrowUpRight size={15} /></a>
@@ -118,6 +118,8 @@ const results = [
               target={url.startsWith("https:") ? "_blank" : undefined}
               rel="noopener noreferrer"
             >
+              <Icon name={icon} size={21} />
+              <span>{name}</span>
               <small>{label}</small>
               {url.startsWith("https:") ? (
                 <ArrowUpRight size={17} />

@@ -1,0 +1,134 @@
+---
+// 在构建时生成经纬网和星点，不需要浏览器运行绘图脚本。
+const meridians = Array.from({ length: 19 }, (_, i) =>
+  Math.round(108 * Math.sin(((i - 9) * Math.PI) / 20)),
+);
+const stars = Array.from({ length: 81 }, (_, i) => ({
+  x: ((i * 241) % 527) - 264,
+  y: ((i * i * 19 + 97 * i) % 313) - 156,
+  r: 0.5 + (i % 4) * 0.28,
+}));
+---
+
+<svg class="orbit" viewBox="-280 -175 560 350" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient
+      id="signal"
+      gradientUnits="userSpaceOnUse"
+      x1="-120"
+      y1="-85"
+      x2="116"
+      y2="72"
+    >
+      <stop stop-color="#56ffdd"></stop><stop offset=".36" stop-color="#69dfff"
+      ></stop>
+      <stop offset=".69" stop-color="#aa99ff"></stop><stop
+        offset="1"
+        stop-color="#ff88ff"></stop>
+    </linearGradient>
+    <radialGradient id="surface" cx="68%" cy="70%" r="78%">
+      <stop stop-color="#14123c"></stop><stop offset=".53" stop-color="#252267"
+      ></stop>
+      <stop offset=".83" stop-color="#135580"></stop><stop
+        offset="1"
+        stop-color="#4ae6e0"></stop>
+    </radialGradient>
+    <radialGradient id="rim">
+      <stop offset=".7" stop-color="#8947ff" stop-opacity="0"></stop>
+      <stop offset=".96" stop-color="#c284ff" stop-opacity=".24"></stop>
+      <stop offset="1" stop-color="#d6cdff" stop-opacity=".8"></stop>
+    </radialGradient>
+    <filter id="bloom" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6"></feGaussianBlur>
+    </filter>
+    <path id="ring" d="M-218 0a218 46 0 0 0 436 0"></path>
+    <path id="spark" d="M0 -8Q1 0 7 0Q0 1 0 8Q-1 0 -7 0Q0 -1 0 -8"></path>
+  </defs>
+  <g fill="url(#signal)" opacity=".72">
+    {stars.map(({ x, y, r }) => <circle cx={x} cy={y} r={r} />)}
+    <use href="#spark" x="-173" y="-78"></use><use
+      href="#spark"
+      x="138"
+      y="-117"></use>
+    <use href="#spark" x="176" y="81"></use><use href="#spark" x="-124" y="127"
+    ></use>
+  </g>
+  <g stroke="url(#signal)" transform="rotate(-18)">
+    <circle r="147" opacity=".28" stroke-dasharray="79 11 3 6"></circle>
+    <circle r="131" opacity=".48" stroke-dasharray="1 6"></circle>
+    <ellipse rx="218" ry="46" stroke-width="1.6"></ellipse>
+    <ellipse rx="248" ry="57" opacity=".55"></ellipse>
+    <ellipse rx="196" ry="38" opacity=".6"></ellipse>
+    <circle r="109" stroke-width="10" filter="url(#bloom)" opacity=".6"
+    ></circle>
+    <circle r="108" fill="url(#surface)" stroke-width="2"></circle>
+    <circle r="108" fill="url(#rim)"></circle>
+    <g opacity=".63" stroke-width=".85">
+      {
+        meridians.map((x) => (
+          <path
+            d={
+              x === 0
+                ? "M0 -108V108"
+                : `M0 -108a${Math.abs(x)} 108 0 0 ${x > 0 ? 1 : 0} 0 216`
+            }
+          />
+        ))
+      }
+      {
+        meridians.map((y) => {
+          const x = Math.sqrt(108 ** 2 - y ** 2).toFixed(1);
+          return <path d={`M-${x} ${y}Q0 ${y + Number(x) * 0.16} ${x} ${y}`} />;
+        })
+      }
+    </g>
+    <path d="M-108 0Q0 17 108 0" stroke-width="1.6"></path>
+    <use href="#ring" stroke-width="10" filter="url(#bloom)"></use>
+    <use href="#ring" stroke-width="3"></use>
+    <use href="#ring" stroke="white" stroke-width="1"></use>
+    <path d="M-248 0a248 57 0 0 0 496 0M-196 0a196 38 0 0 0 392 0" opacity=".8"
+    ></path>
+    {
+      [
+        [-179, 26],
+        [153, 45],
+        [-117, -89],
+        [78, -37],
+        [-63, 58],
+        [215, -8],
+      ].map(([x, y], i) => (
+        <g class="beacon" style={`animation-delay:-${i * 0.7}s`}>
+          <circle
+            cx={x}
+            cy={y}
+            r="8"
+            fill="url(#signal)"
+            filter="url(#bloom)"
+          />
+          <circle
+            cx={x}
+            cy={y}
+            r={i < 2 ? 4 : 2.5}
+            fill="white"
+            stroke-width="2"
+          />
+        </g>
+      ))
+    }
+  </g>
+</svg>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .beacon {
+      animation: pulse 3.6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from {
+        opacity: 0.42;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+</style>

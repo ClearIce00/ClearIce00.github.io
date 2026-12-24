@@ -2,11 +2,13 @@
 import Layout from "../components/Layout.astro";
 import { profile } from "../content";
 import { ArrowUpRight } from "lucide-astro";
+import Orbit from "../components/Orbit.astro";
 ---
 
 <Layout title="关于我"
   ><article>
-    <div class="about"></div><h1>你好，我是 ClearIce</h1>
+    <div class="about"><Orbit /></div><h1>你好，我是 {profile.name}</h1>
+    <p>把想法做成能跑起来的代码，把细节打磨成作品。</p>
     <p>
       我在这里记录用 AI
       写代码、读资料、整理笔记的过程。每篇文章都从一个具体问题开始，尽量把步骤和容易卡住的地方写清楚。

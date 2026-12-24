@@ -1,6 +1,6 @@
 import { Sparkles, CodeXml, BookOpen, Layers3 } from "lucide-astro";
 export const profile = {
-  name: "ClearIce",
+  name: "ClearIce00",
   github: "https://github.com/ClearIce00",
   bio: "分享 AI 工具、编程实践与个人知识管理。",
 };
