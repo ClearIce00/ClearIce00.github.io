@@ -9,6 +9,7 @@ export function getStaticPaths() {
 }
 const { note } = Astro.props;
 const topicUrl = "/notes/?topic=" + note.topic;
+const no = notes.filter((n) => n.topic === note.topic).indexOf(note) + 1;
 ---
 
 <Layout title={note.title} desc={note.intro}>
@@ -16,7 +17,7 @@ const topicUrl = "/notes/?topic=" + note.topic;
     <a class="back" href="/notes/"><ArrowLeft size={16} />知识库</a>
     <h1>{note.title}</h1>
     <div class="meta">
-      <a href={topicUrl}>{topics[note.topic].name}</a> · {note.date}
+      <a href={topicUrl}>{topics[note.topic].name}</a> · No.{String(no).padStart(2, "0")} · {note.date}
     </div>
     {
       note.sections.map((part) => (

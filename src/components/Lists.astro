@@ -3,12 +3,20 @@ import { ArrowUpRight, CalendarDays } from "lucide-astro";
 import { topics, link, notes, tools } from "../content";
 import Icon from "./Icon.astro";
 const { mode = "notes", limit = 100 } = Astro.props;
+const seq = new Map<number, number>();
+const numbers = new Map<(typeof notes)[number], number>();
+for (const n of notes) {
+  const next = (seq.get(n.topic) ?? 0) + 1;
+  seq.set(n.topic, next);
+  numbers.set(n, next);
+}
+const page = notes.slice(0, limit);
 ---
 
 {
   mode === "notes" ? (
     <div class="notes">
-      {notes.slice(0, limit).map((n) => (
+      {page.map((n) => (
         <a
           class="note"
           data-topic={n.topic}
@@ -26,6 +34,12 @@ const { mode = "notes", limit = 100 } = Astro.props;
             </h3>
             <p>{n.intro}</p>
             <div class="meta">
+              <span
+                class="num"
+                title={`${topics[n.topic].name}第 ${numbers.get(n)} 篇`}
+              >
+                {String(numbers.get(n) ?? 0).padStart(2, "0")}
+              </span>
               <span class={topics[n.topic].tone}>{topics[n.topic].name}</span>
               {n.date ? (
                 <time>

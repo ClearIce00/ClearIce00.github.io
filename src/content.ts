@@ -1,11 +1,11 @@
-import { Sparkles, CodeXml, Flame, Layers3 } from "lucide-astro";
+import { Sparkles, BookOpen, Flame, Layers3 } from "lucide-astro";
 export const profile = {
   name: "ClearIce00",
   github: "https://github.com/ClearIce00",
   bio: "分享 AI 工具、编程实践与个人知识管理。",
 };
 export const topics = [
-  { name: "前端技术", icon: CodeXml, detail: "页面、交互与工程化", tone: "blue" },
+  { name: "技术文档", icon: BookOpen, detail: "开发资料与工程实践", tone: "blue" },
   { name: "AI 技术", icon: Sparkles, detail: "模型、工具与应用", tone: "green" },
   { name: "热门项目推荐", icon: Flame, detail: "精选开源与实用项目", tone: "orange" },
   { name: "问题复盘", icon: Layers3, detail: "排查记录与总结", tone: "purple" },
