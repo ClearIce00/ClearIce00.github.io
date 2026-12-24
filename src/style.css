@@ -769,6 +769,14 @@ time {
   margin-top: 5px;
   line-height: 1.55;
 }
+.site-empty {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 15px;
+  font-size: 14px;
+  color: var(--sub);
+}
 footer.wrap {
   margin-top: 56px;
   padding: 25px 0 32px;

@@ -10,36 +10,43 @@ import { ArrowUpRight } from "lucide-astro";
     <h1>宝藏网站</h1>
     <p class="lead">整理平时好用的学习资源、效率工具和有趣的小站。</p>
     {
-      siteTopics.map(({ icon: Art, name, tone }, i) => (
-        <section class="site-group" id={`site-${i}`}>
-          <h2 class={tone}>
-            <Art size={22} />
-            {name}
-            <small>{sites.filter((s) => s.topic === i).length} 个网站</small>
-          </h2>
-          <div class="site-grid">
-            {sites
-              .filter((s) => s.topic === i)
-              .map((s) => (
-                <a
-                  class:list={["site-card", tone]}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span class="site-icon">{s.icon ? <Icon name={s.icon} size={24} /> : s.name[0]}</span>
-                  <div>
-                    <h3>
-                      {s.name}
-                      <ArrowUpRight size={16} />
-                    </h3>
-                    <p>{s.desc}</p>
-                  </div>
-                </a>
-              ))}
-          </div>
-        </section>
-      ))
+      siteTopics.map(({ icon: Art, name, tone }, i) => {
+        const list = sites.filter((s) => s.topic === i);
+        return (
+          <section class="site-group" id={`site-${i}`}>
+            <h2 class={tone}>
+              <Art size={22} />
+              {name}
+              <small>{list.length} 个网站</small>
+            </h2>
+            {list.length ? (
+              <div class="site-grid">
+                {list.map((s) => (
+                  <a
+                    class:list={["site-card", tone]}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="site-icon">
+                      {s.icon ? <Icon name={s.icon} size={24} /> : s.name[0]}
+                    </span>
+                    <div>
+                      <h3>
+                        {s.name}
+                        <ArrowUpRight size={16} />
+                      </h3>
+                      <p>{s.desc}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p class="site-empty">暂无网站，后续补充。</p>
+            )}
+          </section>
+        );
+      })
     }
   </div></Layout
 >
