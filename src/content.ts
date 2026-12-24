@@ -24,13 +24,6 @@ export type Note = {
 // 在这里添加飞书公开文章，栏目编号从 0 开始，顺序同上。只添加允许公开的 https 链接。
 const feishu: Note[] = [
   // { title:'我的第一篇笔记', topic:3, intro:'一句话摘要', date:'2026-12-24', icon:'book', url:'在这里粘贴飞书分享链接' },
-  {
-    title: "飞书官方指南：如何对外分享知识库",
-    topic: 1,
-    intro: "设置只读访问，确认哪些页面会随知识库一起开放。",
-    icon: "book",
-    url: "https://www.feishu.cn/hc/zh-CN/articles/328843312369-对外分享知识库整体",
-  },
 ];
 const local: Note[] = [
   {
@@ -66,28 +59,6 @@ const local: Note[] = [
         "适合谁 / 注意事项",
         "　　Freefall 适合希望让 AI 直接代操作桌面、又不愿被单一模型厂商绑定的用户，也适合想通过 MCP 让 Claude Code、Codex、Cursor 等代理获得屏幕观察与操作能力的开发者。需要注意：截至 2026-12-24 最新版本为 0.3.1（0.3.0 的修复版），macOS 端要求 macOS 14 及以上且仅支持 Apple Silicon，Intel Mac 不受支持；macOS 应用尚未使用 Apple Developer ID 签名，首次从 DMG 打开需在「系统设置 → 隐私与安全性」里点击「仍要打开」，而一行安装脚本会先校验 SHA-256 并清除隔离标记来跳过这一步。Windows 的 MSI 安装包尚未签名，Windows 与 Linux 目前均为预览版；Live 模式也仍是预览功能，README 说明 OpenAI Realtime 后端尚未对真实 API 运行验证。安全上，应用默认以后台模式运行，只在发送、删除、支付或输入密码前征求确认，一秒内连按两次 Esc 可随时停止，命令行不加 --live 时始终保持演练模式；开启 Live 模式会把语音和整块屏幕持续发送给实时模型，敏感场景建议关闭或改用 Private 模式。",
         "The app acts in Background mode by default and asks only before sending, deleting, paying or entering a password. Esc twice stops everything. The command line stays dry-run unless you pass --live.",
-      ],
-    ],
-  },
-  {
-    title: "飞书知识库怎么分层，才能找回一年前的笔记？",
-    topic: 1,
-    icon: "book",
-    date: "2026-12-24",
-    slug: "feishu-index",
-    intro: "用一个收件箱、几个专题和一张索引页管理长期笔记。",
-    sections: [
-      [
-        "把收集和整理分开",
-        "手机上遇到一篇好文章，先放进「收件箱」，给它补一句收藏理由，例如「下次安卓支付失败时检查地区资料」。这句话往往比原文标题更容易搜到。",
-      ],
-      [
-        "按要做的事组织专题",
-        "把「ChatGPT」「Google Play」「万事达卡」三个文件夹合成「订阅与账单」专题。同一篇文章只存一份，在其他专题用链接引用。",
-      ],
-      [
-        "把入口做短",
-        "专题首页只保留起步指南、常见问题和最近更新。每周整理一次收件箱，失效内容移入归档。需要对外分享时，先检查子页面权限，再用未登录窗口测试。",
       ],
     ],
   },
