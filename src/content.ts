@@ -1,4 +1,4 @@
-import { Sparkles, CodeXml, BookOpen, Layers3 } from "lucide-astro";
+import { Sparkles, CodeXml, Flame, Layers3 } from "lucide-astro";
 export const profile = {
   name: "ClearIce00",
   github: "https://github.com/ClearIce00",
@@ -7,7 +7,7 @@ export const profile = {
 export const topics = [
   { name: "前端技术", icon: CodeXml, detail: "页面、交互与工程化", tone: "blue" },
   { name: "AI 技术", icon: Sparkles, detail: "模型、工具与应用", tone: "green" },
-  { name: "AI 教程", icon: BookOpen, detail: "从入门到实践", tone: "orange" },
+  { name: "热门项目推荐", icon: Flame, detail: "精选开源与实用项目", tone: "orange" },
   { name: "问题复盘", icon: Layers3, detail: "排查记录与总结", tone: "purple" },
 ];
 export type Note = {
@@ -25,7 +25,7 @@ const feishu: Note[] = [
   // { title:'我的第一篇笔记', topic:3, intro:'一句话摘要', date:'2026-12-24', icon:'book', url:'在这里粘贴飞书分享链接' },
   {
     title: "飞书官方指南：如何对外分享知识库",
-    topic: 2,
+    topic: 1,
     intro: "设置只读访问，确认哪些页面会随知识库一起开放。",
     icon: "book",
     url: "https://www.feishu.cn/hc/zh-CN/articles/328843312369-对外分享知识库整体",
@@ -34,7 +34,7 @@ const feishu: Note[] = [
 const local: Note[] = [
   {
     title: "飞书知识库怎么分层，才能找回一年前的笔记？",
-    topic: 2,
+    topic: 1,
     icon: "book",
     date: "2026-12-24",
     slug: "feishu-index",
