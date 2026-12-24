@@ -9,13 +9,13 @@ import {
   ArrowRight,
 } from "lucide-astro";
 import Icon from "./Icon.astro";
-import { notes, profile, link, tools, topics } from "../content";
+import { notes, profile, link, sites, siteTopics, topics } from "../content";
 import "../style.css";
 const { title = "", desc = profile.bio } = Astro.props;
 const nav = [
   ["首页", "/"],
   ["知识库", "/notes/"],
-  ["工具箱", "/tools/"],
+  ["宝藏网站", "/sites/"],
   ["关于我", "/about/"],
 ];
 const results = [
@@ -26,7 +26,13 @@ const results = [
     link(n),
     n.intro,
   ]),
-  ...tools.map(([name, d, i, url]) => [name, "工具箱", i, url, d]),
+  ...sites.map((s) => [
+    s.name,
+    "宝藏网站 · " + siteTopics[s.topic].name,
+    s.icon ?? "book",
+    s.url,
+    s.desc,
+  ]),
 ];
 ---
 
@@ -73,7 +79,7 @@ const results = [
           }
         </nav>
         <div class="actions">
-          <button data-search class="search" aria-label="搜索笔记和工具"
+          <button data-search class="search" aria-label="搜索笔记和网站"
             ><Search size={17} /><span>搜索内容</span><kbd>⌘ K</kbd></button
           >
           <button id="theme" aria-label="切换深浅色" title="切换深浅色"
@@ -102,7 +108,7 @@ const results = [
       <form method="dialog">
         <Search size={22} /><input
           id="query"
-          placeholder="搜索笔记、工具和分类…"
+          placeholder="搜索笔记、网站和分类…"
           type="search"
           aria-label="输入关键词"
           autofocus

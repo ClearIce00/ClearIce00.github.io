@@ -1,4 +1,12 @@
-import { Sparkles, BookOpen, Flame, Layers3 } from "lucide-astro";
+import {
+  Sparkles,
+  BookOpen,
+  Flame,
+  Layers3,
+  GraduationCap,
+  Wrench,
+  Gamepad2,
+} from "lucide-astro";
 export const profile = {
   name: "ClearIce00",
   github: "https://github.com/ClearIce00",
@@ -71,18 +79,96 @@ export function link(n: Note) {
   if (n.slug) return `/notes/${n.slug}/`;
   throw Error(`请检查文章链接：${n.title}`);
 }
-export const tools = [
-  ["ChatGPT", "对话、写作与研究", "openai", "https://chatgpt.com/"],
-  ["Claude", "长文阅读与分析", "claude-color", "https://claude.ai/"],
-  ["Gemini", "多模态 AI 助手", "gemini-color", "https://gemini.google.com/"],
-  ["Cursor", "AI 代码编辑器", "cursor", "https://cursor.com/"],
-  ["DeepSeek", "推理与问答", "deepseek-color", "https://chat.deepseek.com/"],
-  ["Codex", "编程智能体", "codex-color", "https://chatgpt.com/codex"],
-  ["GitHub", "开源项目与代码协作", "github", "https://github.com/"],
-  [
-    "飞书知识库",
-    "文档整理与团队协作",
-    "book",
-    "https://www.feishu.cn/product/wiki",
-  ],
+export const siteTopics = [
+  { name: "学习", icon: GraduationCap, tone: "blue" },
+  { name: "工具", icon: Wrench, tone: "green" },
+  { name: "有趣", icon: Gamepad2, tone: "orange" },
+];
+export type Site = {
+  name: string;
+  desc: string;
+  url: string;
+  topic: number;
+  icon?: string;
+};
+export const sites: Site[] = [
+  {
+    name: "ChatGPT",
+    desc: "对话、写作与研究",
+    url: "https://chatgpt.com/",
+    topic: 0,
+    icon: "openai",
+  },
+  {
+    name: "Claude",
+    desc: "长文阅读与分析",
+    url: "https://claude.ai/",
+    topic: 0,
+    icon: "claude-color",
+  },
+  {
+    name: "Gemini",
+    desc: "多模态 AI 助手",
+    url: "https://gemini.google.com/",
+    topic: 0,
+    icon: "gemini-color",
+  },
+  {
+    name: "DeepSeek",
+    desc: "推理与问答",
+    url: "https://chat.deepseek.com/",
+    topic: 0,
+    icon: "deepseek-color",
+  },
+  {
+    name: "Cursor",
+    desc: "AI 代码编辑器",
+    url: "https://cursor.com/",
+    topic: 1,
+    icon: "cursor",
+  },
+  {
+    name: "Codex",
+    desc: "编程智能体",
+    url: "https://chatgpt.com/codex",
+    topic: 1,
+    icon: "codex-color",
+  },
+  {
+    name: "GitHub",
+    desc: "开源项目与代码协作",
+    url: "https://github.com/",
+    topic: 1,
+    icon: "github",
+  },
+  {
+    name: "飞书知识库",
+    desc: "文档整理与团队协作",
+    url: "https://www.feishu.cn/product/wiki",
+    topic: 1,
+  },
+  {
+    name: "The Useless Web",
+    desc: "随机跳转到一个无用但有趣的网站",
+    url: "https://theuselessweb.com/",
+    topic: 2,
+  },
+  {
+    name: "This Person Does Not Exist",
+    desc: "每次打开生成一张不存在的 AI 人脸",
+    url: "https://thispersondoesnotexist.com/",
+    topic: 2,
+  },
+  {
+    name: "Earth Nullschool",
+    desc: "实时查看全球风场、洋流与空气质量",
+    url: "https://earth.nullschool.net/",
+    topic: 2,
+  },
+  {
+    name: "A Soft Murmur",
+    desc: "自由混合雨声、雷声等环境音",
+    url: "https://asoftmurmur.com/",
+    topic: 2,
+  },
 ];

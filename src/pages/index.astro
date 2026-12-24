@@ -3,15 +3,19 @@ import Layout from "../components/Layout.astro";
 import Lists from "../components/Lists.astro";
 import Orbit from "../components/Orbit.astro";
 import Cover from "../components/Cover.astro";
+import Icon from "../components/Icon.astro";
 import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
   BookOpen,
   Clock3,
-  Boxes,
+  Compass,
 } from "lucide-astro";
-import { profile, topics } from "../content";
+import { profile, topics, sites, siteTopics } from "../content";
+const featuredSites = siteTopics.flatMap((_, t) =>
+  sites.filter((s) => s.topic === t).slice(0, 2),
+);
 ---
 
 <Layout>
@@ -53,10 +57,26 @@ import { profile, topics } from "../content";
     </section>
     <aside>
       <div class="head">
-        <h2><Boxes />常用工具</h2><a href="/tools/"
-          >全部工具 <ArrowRight size={16} /></a
+        <h2><Compass />宝藏网站</h2><a href="/sites/"
+          >全部网站 <ArrowRight size={16} /></a
         >
-      </div><Lists mode="tools" limit={6} />
+      </div>
+      <div class="site-links">
+        {
+          featuredSites.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              <span class:list={["site-icon", siteTopics[s.topic].tone]}>
+                {s.icon ? <Icon name={s.icon} size={22} /> : s.name[0]}
+              </span>
+              <div>
+                <strong>{s.name}</strong>
+                <p>{s.desc}</p>
+              </div>
+              <ArrowUpRight size={17} />
+            </a>
+          ))
+        }
+      </div>
     </aside>
   </div>
 </Layout>

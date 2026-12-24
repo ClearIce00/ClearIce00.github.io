@@ -1,8 +1,8 @@
 ---
 import { ArrowUpRight, CalendarDays } from "lucide-astro";
-import { topics, link, notes, tools } from "../content";
+import { topics, link, notes } from "../content";
 import Icon from "./Icon.astro";
-const { mode = "notes", limit = 100 } = Astro.props;
+const { limit = 100 } = Astro.props;
 const seq = new Map<number, number>();
 const numbers = new Map<(typeof notes)[number], number>();
 for (const n of notes) {
@@ -13,63 +13,48 @@ for (const n of notes) {
 const page = notes.slice(0, limit);
 ---
 
-{
-  mode === "notes" ? (
-    <div class="notes">
-      {page.map((n) => (
-        <a
-          class="note"
-          data-topic={n.topic}
-          href={link(n)}
-          target={n.url ? "_blank" : undefined}
-          rel={n.url ? "noopener noreferrer" : undefined}
-        >
-          <div class:list={["cover", n.image ? "has-image" : n.icon]}>
-            {n.image ? (
-              <img src={n.image} alt="" loading="lazy" decoding="async" />
+<div class="notes">
+  {
+    page.map((n) => (
+      <a
+        class="note"
+        data-topic={n.topic}
+        href={link(n)}
+        target={n.url ? "_blank" : undefined}
+        rel={n.url ? "noopener noreferrer" : undefined}
+      >
+        <div class:list={["cover", n.image ? "has-image" : n.icon]}>
+          {n.image ? (
+            <img src={n.image} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <Icon name={n.icon} size={50} />
+          )}
+        </div>
+        <div class="copy">
+          <h3>
+            {n.title}
+            {n.url && <ArrowUpRight size={18} />}
+          </h3>
+          <p>{n.intro}</p>
+          <div class="meta">
+            <span
+              class="num"
+              title={`${topics[n.topic].name}第 ${numbers.get(n)} 篇`}
+            >
+              {String(numbers.get(n) ?? 0).padStart(2, "0")}
+            </span>
+            <span class={topics[n.topic].tone}>{topics[n.topic].name}</span>
+            {n.date ? (
+              <time>
+                <CalendarDays size={14} />
+                {n.date}
+              </time>
             ) : (
-              <Icon name={n.icon} size={50} />
+              <small>飞书外链</small>
             )}
           </div>
-          <div class="copy">
-            <h3>
-              {n.title}
-              {n.url && <ArrowUpRight size={18} />}
-            </h3>
-            <p>{n.intro}</p>
-            <div class="meta">
-              <span
-                class="num"
-                title={`${topics[n.topic].name}第 ${numbers.get(n)} 篇`}
-              >
-                {String(numbers.get(n) ?? 0).padStart(2, "0")}
-              </span>
-              <span class={topics[n.topic].tone}>{topics[n.topic].name}</span>
-              {n.date ? (
-                <time>
-                  <CalendarDays size={14} />
-                  {n.date}
-                </time>
-              ) : (
-                <small>飞书外链</small>
-              )}
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-  ) : (
-    <div class="tools">
-      {tools.slice(0, limit).map(([name, desc, icon, url]) => (
-        <a href={url} target="_blank" rel="noopener noreferrer">
-          <Icon name={icon} />
-          <div>
-            <strong>{name}</strong>
-            <p>{desc}</p>
-          </div>
-          <ArrowUpRight size={17} />
-        </a>
-      ))}
-    </div>
-  )
-}
+        </div>
+      </a>
+    ))
+  }
+</div>

@@ -116,7 +116,6 @@ h2,
 .note,
 .meta,
 time,
-.tools a,
 footer,
 footer a,
 .back,
@@ -318,9 +317,7 @@ kbd {
   gap: 18px;
   margin: 24px 0 41px;
 }
-.topics a,
-aside .tools,
-.toolbox .tools a {
+.topics a {
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--paper);
@@ -334,15 +331,13 @@ aside .tools,
     var(--paper) 78%
   );
 }
-.topics a:hover,
-.toolbox .tools a:hover {
+.topics a:hover {
   transform: translateY(-3px);
   border-color: var(--tone, var(--accent));
   color: var(--tone, var(--accent));
   box-shadow: var(--shadow);
 }
-.topics a > svg,
-.tools a > svg:last-child {
+.topics a > svg {
   margin-left: auto;
   color: var(--soft);
 }
@@ -374,8 +369,7 @@ aside .tools,
 .topics h3 {
   font-size: 17px;
 }
-.topics p,
-.tools p {
+.topics p {
   font-size: 13px;
   margin-top: 4px;
 }
@@ -655,21 +649,125 @@ time {
   gap: 6px;
   font-family: var(--mono);
 }
-.tools {
+.site-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font: 700 16px var(--mono);
+  text-transform: uppercase;
+  color: var(--tone, var(--accent));
+  background: color-mix(in srgb, var(--tone, var(--accent)) 10%, var(--paper));
+  border: 1px solid
+    color-mix(in srgb, var(--tone, var(--accent)) 22%, transparent);
+}
+.site-links {
   padding: 5px 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
 }
-.tools a {
-  gap: 15px;
-  padding: 15px 2px;
+.site-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 2px;
 }
-.tools a + a {
+.site-links a + a {
   border-top: 1px solid var(--line);
 }
-.tools p {
-  margin-top: 0;
+.site-links a > div {
+  min-width: 0;
 }
-.tools a:hover > svg:last-child {
+.site-links strong {
+  display: block;
+  font-size: 15px;
+}
+.site-links p {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 1px;
+}
+.site-links a > svg:last-child {
+  margin-left: auto;
+  color: var(--soft);
+}
+.site-links a:hover strong,
+.site-links a:hover > svg:last-child {
   color: var(--accent);
+}
+.site-links .site-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.sites .lead {
+  margin: 8px 0 30px;
+  font-size: 15px;
+}
+.site-group + .site-group {
+  margin-top: 38px;
+}
+.site-group h2 {
+  font-size: 21px;
+  color: var(--tone);
+}
+.site-group h2 svg {
+  color: var(--tone);
+}
+.site-group h2 small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+  margin-left: 2px;
+}
+.site-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.site-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--tone) 6%, var(--paper)),
+    var(--paper) 78%
+  );
+}
+.site-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--tone);
+  box-shadow: var(--shadow);
+}
+.site-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+.site-card:hover h3 {
+  color: var(--tone);
+}
+.site-card h3 svg {
+  color: var(--soft);
+}
+.site-card:hover h3 svg {
+  color: var(--tone);
+}
+.site-card p {
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.55;
 }
 footer.wrap {
   margin-top: 56px;
@@ -700,18 +798,6 @@ h1 {
 .filters [aria-current] {
   background: var(--accent);
   color: var(--bg);
-}
-.toolbox .tools {
-  padding: 0;
-  border: 0;
-  box-shadow: none;
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.toolbox .tools a {
-  padding: 24px;
 }
 article {
   max-width: 760px;
@@ -852,7 +938,7 @@ input {
   .cover {
     width: 26%;
   }
-  .tools {
+  .site-links {
     padding: 4px 14px;
   }
   .cols {
@@ -939,9 +1025,6 @@ input {
   }
   .hero p {
     font-size: 15px;
-  }
-  .tools p {
-    font-size: 13px;
   }
   main {
     padding-top: 18px;
@@ -1083,9 +1166,12 @@ input {
     padding: 7px 8px;
     font-size: 12px;
   }
-  .toolbox .tools {
+  .site-grid {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+  .site-card {
+    padding: 16px;
   }
   h1 {
     font-size: 26px;
