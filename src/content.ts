@@ -18,6 +18,7 @@ export type Note = {
   icon: string;
   slug?: string;
   url?: string;
+  image?: string;
   sections?: string[][];
 };
 // 在这里添加飞书公开文章，栏目编号从 0 开始，顺序同上。只添加允许公开的 https 链接。
@@ -38,6 +39,7 @@ const local: Note[] = [
     icon: "github",
     date: "2026-12-24",
     slug: "gh-freefall",
+    image: "/covers/freefall-readme.png",
     intro: "开源桌面语音与屏幕代理，说话即可让 AI 自动操作电脑。",
     sections: [
       [

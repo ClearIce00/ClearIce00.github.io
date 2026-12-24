@@ -23,7 +23,7 @@
 
 ## 站内文章与开发
 
-站内文章在 `src/content.ts` 的 `local` 数组中，每篇设置唯一的 `slug`，`sections` 中每段按「小标题、正文、可选引用」填写。`tools` 用于维护工具箱，主题和页面样式在 `src/style.css`。
+站内文章在 `src/content.ts` 的 `local` 数组中，每篇设置唯一的 `slug`，`sections` 中每段按「小标题、正文、可选引用」填写。`image` 为可选配图路径（放在 `public/` 下），会用于首页推荐位。`tools` 用于维护工具箱，主题和页面样式在 `src/style.css`。首页「最新笔记」上方的推荐位自动展示「热门项目推荐」栏目最新一期及配图。
 
 本地使用 Node.js 22.22 或更新的 22.x，执行 `npm ci` 后运行 `npm run dev`。`npm run build` 输出静态网站至 `dist/`，`npm run preview` 用于预览构建结果。仓库 Settings → Pages → Source 使用 GitHub Actions。
 
