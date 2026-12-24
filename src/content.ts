@@ -105,6 +105,18 @@ export const sites: Site[] = [
     topic: 0,
   },
   {
+    name: "前端森林",
+    desc: "前端开发资源导航，收录常用工具、开源项目与学习站点",
+    url: "https://fesites.netlify.app/",
+    topic: 0,
+  },
+  {
+    name: "前端进阶之旅",
+    desc: "前端求职面试刷题宝典，覆盖基础、进阶、高频、手写题与面经",
+    url: "https://interview.poetries.top/",
+    topic: 0,
+  },
+  {
     name: "The Useless Web",
     desc: "随机跳转到一个无用但有趣的网站",
     url: "https://theuselessweb.com/",
