@@ -35,6 +35,41 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "03｜cinetic：让编程代理制作电影级产品动效",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-26",
+    slug: "gh-cinetic",
+    image: "/covers/cinetic-readme.png",
+    intro: "面向编程代理的动效设计技能，可制作并交付可编辑的产品影片。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/Leonxlnx/cinetic。Cinetic 是一套供 coding agent 使用的 motion design skill，用户给出发布、功能演示、产品更新或解释类影片的需求，代理可借助 Cinetic Studio 编写脚本、制作动画、剪辑并检查导出，最后交付影片和可修改的代码。\n　　它把动效设计从手工逐帧制作转成可由代理协助完成的代码工作流，同时保留项目源文件，方便团队继续调整。\n1. 技术与许可：仓库主语言为 TypeScript，采用 MIT 许可证；主题包括 agent skills、launch video 与 Remotion。\n2. 热度与活跃度：截至 2026-12-26，仓库有 12,738 Star、793 Fork，本周新增 9,476 Star；创建于 2026-09-28，最近推送于 2026-12-19。\n3. 项目版本：README 介绍的是 Cinetic v3，并提供 Studio 技能、示例剪辑和现场指南入口。",
+        "Cinematic launch films and motion design from code, directed by your coding agent.",
+      ],
+      [
+        "亮点一：从创意简报到可编辑影片",
+        "　　Cinetic Studio 不只输出一段成片，也把脚本、动画与剪辑组织成可继续编辑的代码项目。README 展示的示例覆盖产品发布、功能说明和概念解释，使用者可以通过自然语言简报指定时长、画幅和表达重点。\n1. 先明确叙事：代理可根据简报写脚本，也能先排练旁白节奏，帮助判断画面何时切换、哪些文字需要停留。\n2. 用代码表达动效：项目提供排版、运动和合成效果的指导与可运行示例，包含基线、轮廓、间距、遮罩和时间控制等制作细节。\n3. 交付源文件：成片之外还保留代码，适合后续改文案、换配色或调整镜头，而不必把每次修改都当作一次不可编辑的导出。",
+        "You get the film and the code to change it.",
+      ],
+      [
+        "亮点二：把节奏与合成检查纳入流程",
+        "　　动效是否清楚，往往取决于镜头节奏、文字可读性和声音层次。Cinetic 的 Studio 资料把这些判断拆成可检查的制作步骤，并提供本地工具配合渲染与复核。\n1. 视觉组织：方向指南覆盖标题排版与运动，以及镜头之间如何通过八种合成效果衔接；效果参考包含示例、遮罩和时间参数。\n2. 节奏复核：工具可以排练文字、比较两个时刻、检查较弱的片段，并在单张画面上试听音乐与音效的响度关系。\n3. 导出检查：README 提到对交付文件进行复核，贡献测试也覆盖合成器、文字、音频比较、编码和导出检查。具体成片仍需按项目需求判断，工具不会替代创作者的审美取舍。",
+        "A local listening room for matching levels, switching tracks and checking effects alone.",
+      ],
+      [
+        "快速上手",
+        "　　仓库将技能、文档和示例分开：skills/cinetic-studio/ 是 Studio 技能及参考资料，docs/ 提供设置与现场指南，examples/ 展示可研究或继续编辑的剪辑。README 也给出了独立技能与代理插件两种接入方式。\n1. 独立安装：在终端运行 npx skills add Leonxlnx/cinetic --skill cinetic-studio，将 Studio 技能加入支持的代理环境。\n2. Codex CLI：依次运行 codex plugin marketplace add Leonxlnx/cinetic 和 codex plugin add cinetic@cinetic。\n3. 本地渲染：项目内置工具需要 Python 3.10+，并要求 FFmpeg 带 libx264 与 ffprobe；完整工具依赖可用 python -m pip install numpy scipy skia-python uharfbuzz opencv-python-headless 安装。\n4. 试跑效果：安装可选依赖后，可运行 python skills/cinetic-studio/scripts/fx_preview.py --sheet out/FX.png --movie out/FX.mp4 生成静音预览与联系表，再用 tempo.py 分析节奏。",
+        "npx skills add Leonxlnx/cinetic --skill cinetic-studio",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　Cinetic 适合需要频繁制作产品发布片、功能演示或解释动画的开发者与设计团队，也适合希望让编程代理参与动效制作、同时保留源码可编辑性的用户。\n1. 环境要求：仅安装 Studio 技能与运行本地渲染工具是两件事；本地工具需要 Python 3.10+、FFmpeg 及相应 Python 包。\n2. \n3. 版权留意：README 提醒 Studio 声音目录链接到各自条款下的录音，使用时需要逐项检查许可，并按要求署名；展示影片和第三方素材也与技能包许可分开。",
+      ],
+    ],
+  },
+  {
     title: "02｜Argus：用 Rust 与 GPUI 打造的现代 Windows 任务管理器",
     topic: 2,
     icon: "github",
