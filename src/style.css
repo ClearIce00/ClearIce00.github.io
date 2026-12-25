@@ -826,6 +826,25 @@ blockquote {
 article p a {
   overflow-wrap: anywhere;
 }
+article ol,
+article ul {
+  margin: 14px 0 22px;
+  padding-left: 1.6em;
+  font-size: 17px;
+  color: var(--ink);
+  line-height: 1.9;
+}
+article li {
+  margin: 8px 0;
+  padding-left: 4px;
+}
+article li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+article li a {
+  overflow-wrap: anywhere;
+}
 .shot {
   margin: 26px 0 0;
   border-radius: 13px;

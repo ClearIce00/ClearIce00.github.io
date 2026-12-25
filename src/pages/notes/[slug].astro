@@ -11,6 +11,29 @@ const { note } = Astro.props;
 const topicUrl = "/notes/?topic=" + note.topic;
 const no = notes.filter((n) => n.topic === note.topic).indexOf(note) + 1;
 const urlPattern = /(https?:\/\/[^\s\u3000-\u303f\uff00-\uffef]+)/g;
+type Block =
+  | { type: "p"; text: string }
+  | { type: "list"; items: string[] };
+function blocks(body: string) {
+  const out: Block[] = [];
+  let items: string[] = [];
+  const flush = () => {
+    if (items.length) out.push({ type: "list", items });
+    items = [];
+  };
+  for (const raw of body.split("\n")) {
+    const line = raw.replace(/^[ \t]+|[ \t]+$/g, "");
+    if (!line) continue;
+    const item = line.match(/^\u3000*(\d+)[.、)]\s*(.+)$/);
+    if (item) items.push(item[2]);
+    else {
+      flush();
+      out.push({ type: "p", text: line });
+    }
+  }
+  flush();
+  return out;
+}
 ---
 
 <Layout title={note.title} desc={note.intro}>
@@ -34,13 +57,27 @@ const urlPattern = /(https?:\/\/[^\s\u3000-\u303f\uff00-\uffef]+)/g;
       note.sections.map((part) => (
         <section>
           <h2>{part[0]}</h2>
-          <p>{part[1].split(urlPattern).map((text) =>
-              /^https?:\/\//.test(text) ? (
-                <a href={text} target="_blank" rel="noopener noreferrer">{text}</a>
-              ) : (
-                text
-              ),
-            )}</p>
+          {blocks(part[1]).map((b) =>
+            b.type === "p" ? (
+              <p>{b.text.split(urlPattern).map((text) =>
+                  /^https?:\/\//.test(text) ? (
+                    <a href={text} target="_blank" rel="noopener noreferrer">{text}</a>
+                  ) : (
+                    text
+                  ),
+                )}</p>
+            ) : (
+              <ol>{b.items.map((text) => (
+                <li>{text.split(urlPattern).map((t) =>
+                    /^https?:\/\//.test(t) ? (
+                      <a href={t} target="_blank" rel="noopener noreferrer">{t}</a>
+                    ) : (
+                      t
+                    ),
+                  )}</li>
+              ))}</ol>
+            ),
+          )}
           {part[2] && <blockquote>{part[2]}</blockquote>}
         </section>
       ))
