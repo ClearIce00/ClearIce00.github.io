@@ -35,6 +35,42 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "04｜GNM：Google 开源的高保真 3D 参数化人体模型",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-27",
+    slug: "gh-gnm",
+    image: "/covers/gnm-readme.png",
+    intro: "Google 开源的 3D 参数化人体模型，支持头身建模与单目视频拟合。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/google/GNM。GNM 是 Google 开源的 3D 参数化人体模型生态，全称 Generative aNthropometric Model，发音同 genome。\n　　它的目标是最准确、最完整的参数化人体模型，把头部、全身统计形状模型与感知工具放进同一生态，服务计算机视觉、图形学与生成式 AI。\n1. 作者与许可：由 Google 官方发布，主语言为 Python，采用 Apache-2.0 许可证，商用与非商用均可。\n2. 热度数据：截至 2026-12-27 约 10,099 Star、933 Fork，本周新增 7,767 Star；最近推送于 2026-12-21。\n3. 生态组成：当前开源 GNM Head、GNM Body 预览与 GNM Prediction；2026-12-17 上线预测套件，2026-12-21 放出全身预览。",
+        "GNM - pronounced as genome (/ˈdʒiː.noʊm/) in reference to the human genome - strives to be the most accurate and complete 3D parametric human model.",
+      ],
+      [
+        "亮点一：单套网格覆盖皮肤、眼球、牙齿与舌头",
+        "　　GNM Head 从大规模 3D 扫描数据学习而来，用同一套 17,821 顶点拓扑覆盖面部皮肤、眼球、上下牙弓与可动舌头，并把身份、表情和姿态拆成互不干扰的维度。\n1. 身份与表情：253 个身份分量（头 170、眼球 3、牙齿 80）与 383 个表情分量（左右眼各 100、下半脸 150、舌头 32、虹膜 1）解耦控制。\n2. 骨骼驱动：颈部、头部与双眼共 4 个关节的线性混合蒙皮骨架，可控制转头、转眼与面部动画。\n3. 语义采样：预训练的 ExpressionSampler 与 IdentitySampler 支持按 happy、surprise 等表情或性别、族裔属性生成参数。\n4. 多框架：提供 NumPy、JAX、PyTorch、TensorFlow 原生后端，并带 UDIM 贴图布局。",
+        "GNM Head is an anatomically grounded 3D parametric statistical model learned from a large dataset of 3D scans, engineered for fine-grained, disentangled control over facial identity, expression, and articulated pose.",
+      ],
+      [
+        "亮点二：全身预览与单目视频拟合的感知栈",
+        "　　2026 年 12 月新增的 GNM Body 把身体、头部和双手统一进一个模型，GNM Prediction 则把单目图像和视频转成带表情的 3D 头部网格。\n1. 全身预览：GNM Body 采用 37,105 顶点拓扑，352 维身份参数分 61 个骨骼比例与 291 个表面模式，复用 383 维表情并配 64 个控制关节，当前为不含姿态修正层的纯线性模型。\n2. 关键点与拟合：GNM Landmarks Regressor 预测 729 个 2D 关键点及不确定度；GNM Mesh Regressor 前馈预测初始参数，JAX 版 Fitter 再结合重投影、解剖约束与时间平滑精修。\n3. 模型体积：关键点模型有 vit_large（约 1.6GB）和轻量 edge_xxs（约 33MB）两档预设，网格回归模型约 1.9GB，覆盖单图、多图与视频。\n4. 驱动 XR：OpenXR Mapper 用约 2.7MB 的 TFLite 模型把 383 维表情映射为 68 个标准 OpenXR blendshape，可直接驱动 XR 运行时与 3D 绑定。",
+        "GNM Prediction is an open-source inference and optimization suite for the GNM Ecosystem. It converts unconstrained RGB images and monocular video into expressive 3D GNM Head meshes.",
+      ],
+      [
+        "快速上手",
+        "　　仓库分为 gnm/shape 与 gnm/prediction 两个包：前者存放形状模型、变形骨架与语义采样，后者包含 models、predictors、fitter 与 conversion。\n　　核心文件包括 gnm_numpy.py（主实现）、gnm_pytorch.py、gnm_jax.py、gnm_tensorflow.py 与 semantic_sampler.py，官方还提供多个 demo 笔记本。\n1. 准备环境：需要 Python 3.12+，建议运行 mamba create -n gnm python=3.12 创建并激活虚拟环境。\n2. 安装：克隆仓库后运行 pip install -e \".[all]\" 安装完整生态，只做预测可用 \".[predict-all]\"。\n3. 依赖：Mitsuba 渲染需要 LLVM（Windows 可装 libllvm-c19），视频示例需 ffmpeg；模型权重首次使用时自动下载并缓存。\n4. 示例：官方提供 gnm_head_demo.ipynb、semantic_gnm_demo.ipynb 与可在线运行的 gnm_prediction_demo.ipynb，官网还有交互式演示。",
+        "pip install -e \".[all]\"",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　GNM 适合数字人、虚拟形象、面部动捕与 XR 角色开发者，也适合计算机视觉与生成式 AI 研究者。\n1. 预览状态：GNM Body 仍为预览版且不含姿态修正层，GNM Prediction 的技术报告标注即将发布，接口与权重后续可能调整。\n2. 资源门槛：默认 vit_large 权重约 1.6GB 与 1.9GB，加上 LLVM、Mitsuba 配置，对磁盘和内存有一定要求；轻量场景可改用 edge_xxs。\n3. 许可与隐私：Apache-2.0 允许商用，学术用途需按 README 引用；官方仅用经同意或合成数据，预测参数不是唯一身份标识。\n4. 社区状态：仓库有 77 个开放 Issue，仍处早期；权重依赖外部 CDN，离线需手动下载后通过 from_custom_file 加载。",
+        "The ecosystem is released under the Apache 2.0 permissive license suitable for both non-commercial and commercial applications.",
+      ],
+    ],
+  },
+  {
     title: "03｜cinetic：让编程代理制作电影级产品动效",
     topic: 2,
     icon: "github",
