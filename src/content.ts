@@ -35,6 +35,75 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "01｜workbuddy2api-panel：华为云 Flexus L 部署记录",
+    topic: 0,
+    icon: "book",
+    date: "2026-12-27",
+    slug: "huawei-flexus-workbuddy2api",
+    intro: "从零在华为云 Flexus L 上用 Docker 部署 workbuddy2api-panel，含宝塔、安全组、SSH 隧道与 API Key 配置。",
+    sections: [
+      [
+        "项目与目标",
+        "　　项目地址：https://github.com/misakano7545/workbuddy2api-panel，把腾讯 WorkBuddy / CodeBuddy 账号包装成 OpenAI / Anthropic 兼容 API，自带 Web 管理面板（/panel/），支持 /v1/chat/completions、/v1/models 等接口。\n　　这个项目是非官方网关，定位是个人授权账号、私有环境自用，不要公开给陌生人用或对外售卖额度。\n1. 部署形态：单个 Go 编译的二进制，用 Docker Compose 运行 ghcr.io/misakano7545/workbuddy2api-panel:latest，不依赖外置数据库，2 核 2G 的 Flexus L 实例足够。\n2. 持久化目录：/app/auths 保存 WorkBuddy 账号凭证，/app/data 保存状态与日志，/app/config.json 保存包括 api_key 在内的配置；容器以 uid 10001 运行，宿主机对应目录必须属主一致且可写。\n3. 关键网络参数：容器内监听 0.0.0.0:7863（WB2A_LISTEN），健康检查接口 /healthz；compose 默认端口映射 7863:7863，建议部署时改成 127.0.0.1:7863:7863，只通过 SSH 隧道或加密通道访问。\n4. 鉴权模型：只有一个 api_key，面板管理接口和 /v1/* 共用，请求头为 Authorization: Bearer <api_key>；面板静态页 /panel/ 本身公开，但接口都校验 Key，留空 api_key 等于完全不鉴权。",
+        "https://github.com/misakano7545/workbuddy2api-panel",
+      ],
+      [
+        "准备服务器与安全组",
+        "　　以华为云 Flexus 应用服务器 L 实例为例，区域选就近购买（如 cn-north-4 北京），镜像用 Baota-V8.0.5-x86-ubuntu，即 Ubuntu 24.04 x86_64 带宝塔面板。\n1. 重置 root 密码：Flexus L 实例没有初始密码，在实例列表的操作里点「重置密码」设置 root 密码。\n2. 安全组放行 22：实例详情 →「安全组」（旧版叫「防火墙」）→ 入方向规则，确认 TCP 22 放行。\n3. 宝塔面板 8888：默认地址为 https://203.0.113.10:8888/<随机入口>，登录后在终端执行 bt default 查看地址、用户名和初始密码，bt 5 可以改密码；安全组里 8888 的来源地址优先填自己的公网 IP（可用 curl https://api.ipify.org 查询），不要长期对 0.0.0.0/0 开放，家宽 IP 变化后再更新规则。\n4. 登录方式：控制台「远程登录 → CloudShell 登录」或用本地终端 ssh root@203.0.113.10；宝塔是浏览器访问的 Web 管理面板，不是 CloudShell 里的图形界面，检查完安全组后用浏览器打开宝塔地址即可。",
+        "bt default     # 查看宝塔面板地址与初始账号",
+      ],
+      [
+        "安装 Docker",
+        "　　Ubuntu 24.04 直接跑官方脚本 curl https://get.docker.com | sh 时，下载阶段容易遇到 Connection reset by peer，导致 docker 命令不存在、docker.service 也不存在。\n　　改用 Ubuntu 官方软件源自带的 docker.io 与 docker-compose-v2 即可：\n1. 更新源并装基础工具：apt-get update && apt-get install -y curl ca-certificates git。\n2. 安装 Docker 与 Compose 插件：apt-get install -y docker.io docker-compose-v2。\n3. 设为开机自启并立即启动：systemctl enable --now docker。\n4. 验证输出：docker --version、docker compose version、systemctl is-active docker 应分别显示 Docker 29.x、Compose v2.40.x、active。",
+        "apt-get install -y docker.io docker-compose-v2 && systemctl enable --now docker",
+      ],
+      [
+        "拉取项目与生成配置",
+        "　　项目固定放在 /opt/wb2a，后续更新、备份、排错都围绕这个目录。\n1. 拉取代码：mkdir -p /opt/wb2a && cd /opt/wb2a && git clone https://github.com/misakano7545/workbuddy2api-panel.git .，其中 . 表示直接克隆到当前目录。\n2. 复制配置模板：cp config.example.json config.json。\n3. 替换 api_key：用 sed 把模板里的占位值替换成自己的 Key，可以先生成随机值 KEY=$(openssl rand -hex 24)；需要指定 Key 时同样改写 config.json 里的 api_key 字段。\n4. 准备可写目录：mkdir -p auths data && chown -R 10001:10001 auths data config.json，属主不对会在写入 auths/*.json.tmp 时报权限拒绝。",
+        "mkdir -p /opt/wb2a && cd /opt/wb2a && git clone https://github.com/misakano7545/workbuddy2api-panel.git .",
+      ],
+      [
+        "端口绑定与服务启动",
+        "　　docker-compose.yml 里控制宿主机端口映射，按访问方式二选一。\n1. SSH 隧道模式（推荐，最安全）：把 7863 只绑定在 127.0.0.1，公网不暴露业务端口，端口映射写成 127.0.0.1:7863:7863。\n2. IP 直连模式：端口映射写成 7863:7863，同时需要在安全组放行 TCP 7863，属于明文 HTTP，只适合临时或受控来源 IP 使用。\n3. 启动顺序：docker compose pull → docker compose up -d → docker compose ps 确认容器 Up；compose 里已配置 restart: unless-stopped、TZ=Asia/Shanghai 和 /healthz。\n4. 自检命令：curl -s http://127.0.0.1:7863/healthz 应返回正常状态；ss -lntp | grep 7863 用于确认监听在 127.0.0.1 还是 0.0.0.0；排错看 docker compose logs -f --tail 100。",
+        "docker compose pull && docker compose up -d && curl -s http://127.0.0.1:7863/healthz",
+      ],
+      [
+        "访问面板与接口",
+        "　　浏览器打开面板后输入 config.json 里的 api_key 登录，静态页 /panel/ 本身可以不鉴权打开，但所有管理接口都会用 Authorization: Bearer <api_key> 校验。\n1. 方式 A（SSH 隧道，推荐）：在本地电脑执行 ssh -N -L 7863:127.0.0.1:7863 root@203.0.113.10 并保持窗口不关，然后浏览器访问 http://127.0.0.1:7863/panel/。含义是把本地 7863 端口的流量经加密 SSH 转发到服务器的 127.0.0.1:7863，服务器安全组不需要开放 7863。\n2. 本地端口冲突：若本地也运行着 wb2api 占用 7863，把命令左边换成其他本地端口，例如 -L 17863:127.0.0.1:7863，再访问 http://127.0.0.1:17863/panel/。\n3. 方式 B（IP 直连）：安全组入方向放行 TCP 7863，浏览器访问 http://203.0.113.10:7863/panel/，客户端 Base URL 填 http://203.0.113.10:7863/v1；注意这是明文 HTTP，Key 与对话内容可能被中间链路看到。\n4. 验证模型列表：curl http://127.0.0.1:7863/v1/models -H \"Authorization: Bearer <API_KEY>\"；客户端（Cherry Studio、Chatbox 等）的 API Key 同样填服务器 config.json 里的 api_key。",
+        "ssh -N -L 7863:127.0.0.1:7863 root@203.0.113.10",
+      ],
+      [
+        "添加账号与验证",
+        "　　服务启动后还需要把 WorkBuddy / CodeBuddy 账号接入账号池。\n1. 添加账号：打开面板 →「添加账号」→ 按页面提示在浏览器完成 OAuth 设备授权，成功后凭证写入 auths/ 目录并自动进入账号池。\n2. 避免双实例冲突：同一个 WorkBuddy 账号不要同时在本地和云服务器两个实例运行，否则 token 刷新会互相顶掉，也可能出现任务重复。\n3. 验证对话：先用 /v1/models 确认模型列表可返回，再用任意 OpenAI 兼容客户端发一条测试消息，确认账号池可用、日志无报错。\n4. 面板热修改：后续改 api_key 也可以在面板「配置」页保存，保存即生效，无需重启容器；改完后浏览器需要重新输入新 Key。",
+        "面板 →「添加账号」→ 浏览器完成 OAuth 设备授权",
+      ],
+      [
+        "修改 API Key 与安全注意",
+        "　　如果 Key 曾经出现在聊天记录、截图或浏览器明文请求里，建议尽快更换。\n1. 命令行修改：在 /opt/wb2a 下把 config.json 的 api_key 字段替换成新值，然后执行 docker compose restart 使配置重新加载。\n2. 确认修改：用 grep 取出 api_key 并只保留前 8 位再打码，避免把完整 Key 打印到终端历史或日志里。\n3. 生成强随机 Key：推荐 openssl rand -hex 24，不要长期沿用示例值或出现在聊天里的 Key；api_key 也不要留空。\n4. 宝塔密码：若宝塔初始密码在聊天或截图里出现过，执行 bt 5 修改，并在不需要时关闭 8888 的安全组放行规则。",
+        "openssl rand -hex 24     # 生成随机 API Key",
+      ],
+      [
+        "HTTPS 与加密访问",
+        "　　项目本身只提供 HTTP，要实现不明文传输有三条路，仍处于待配置状态。\n1. 域名 + Caddy 自动 HTTPS（标准做法）：购买域名并把 A 记录解析到服务器 IP；国内服务器用域名在 80/443 提供网站一般需要 ICP 备案；compose 端口改回 127.0.0.1:7863:7863，Caddyfile 写「example.com { reverse_proxy 127.0.0.1:7863 }」，安全组只开 80/443，访问 https://example.com/panel/，Base URL 用 https://example.com/v1，还可在反代层单独屏蔽 /panel/。\n2. 组网加密（不用域名、不用备案）：服务器和两台电脑都装 Tailscale / ZeroTier / 自建 WireGuard，加入同一虚拟内网；Docker 端口绑定虚拟网卡 IP 或用 tailscale serve 提供 HTTPS，两台电脑用虚拟内网地址访问，公网不暴露 7863。\n3. 裸 IP 自签证书不推荐：浏览器会报证书警告，OpenAI SDK 默认证书校验会直接失败，只适合临时调试。\n4. 选择顺序：长期自用优先 SSH 隧道或组网加密；需要给固定客户端提供稳定地址时再做域名 + HTTPS 反代。",
+        "example.com { reverse_proxy 127.0.0.1:7863 }",
+      ],
+      [
+        "日常维护与备份",
+        "　　所有操作都在 /opt/wb2a 目录下执行。\n1. 更新镜像：docker compose pull && docker compose up -d；docker compose restart 用于重启服务。\n2. 查看日志：docker compose logs -f --tail 100。\n3. 数据备份：tar czf ~/wb2a-backup-$(date +%F).tar.gz auths data config.json；其中 auths 是账号凭证、data 是状态和日志、config.json 是配置，都属于敏感数据，备份文件注意保管不要提交到公开仓库。\n4. 服务器加固：root 密码改强、安全组按最小范围开放、定期 apt-get update && apt-get upgrade -y；宝塔面板只是辅助管理工具，本项目运行不依赖宝塔，不需要时可以停用并关闭 8888 规则。",
+        "tar czf ~/wb2a-backup-$(date +%F).tar.gz auths data config.json",
+      ],
+      [
+        "常见问题",
+        "　　记录部署时实际遇到的几个坑和排查思路。\n1. 宝塔 8888 打不开：安全组没有放行 8888，或来源地址已经不是当前公网 IP，回控制台检查入方向规则。\n2. curl https://get.docker.com 报 Connection reset：当前网络访问该脚本不稳定，改用 Ubuntu 源 apt 安装 docker.io 与 docker-compose-v2。\n3. docker compose pull 卡在 ghcr.io：服务器直连 GitHub 容器仓库不稳定，可以重试或检查网络；仍不行时退回 GitHub Releases 的 linux-amd64.zip 二进制，用 systemd 托管运行。\n4. 面板提示「密钥无效或未填写」（401）：Key 填错或刚改过，填当前 /opt/wb2a/config.json 里的 api_key。\n5. 本地访问 127.0.0.1:7863 进的是旧实例：本地也跑着 wb2api，先退出本地实例，或把隧道本地端口换成 17863。\n6. IP 直连 7863 不通：依次检查 docker-compose.yml 是否为 7863:7863、是否重新执行 docker compose up -d、安全组是否放行 7863、ss -lntp | grep 7863 是否监听在 0.0.0.0。\n7. 容器写 auths/*.json.tmp 权限拒绝：宿主机 auths/、data/、config.json 的属主需要是 10001:10001。",
+      ],
+      [
+        "安全清单",
+        "　　这个项目的安全边界主要靠使用者自己守住。\n1. 仅限自己授权账号使用：不公开给陌生人、不做对外中转或售卖额度，避免上游风控封号，也符合项目作者的使用约定。\n2. 管理一个 Key 即全部权限：面板管理接口和 /v1/* 共用一个 api_key，拿到 Key 就能管理账号凭证，不要写进公开仓库、截图或聊天记录。\n3. 端口最小暴露：7863 与 8888 尽量不对 0.0.0.0/0 开放，公网访问优先 SSH 隧道或组网加密，其次才是 HTTPS 反代。\n4. 泄露后立即轮换：宝塔密码用 bt 5 改，API Key 改 config.json 后重启并重新验证客户端。",
+        "凡是出现在聊天、截图里的密码和 Key，都当作已经泄露处理",
+      ],
+    ],
+  },
+  {
     title: "04｜GNM：Google 开源的高保真 3D 参数化人体模型",
     topic: 2,
     icon: "github",
