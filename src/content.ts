@@ -93,6 +93,16 @@ const local: Note[] = [
         "tar czf ~/wb2a-backup-$(date +%F).tar.gz auths data config.json",
       ],
       [
+        "项目更新与部署同步",
+        "　　服务器上的部署直接从 GitHub 拉源码和 GHCR 镜像，不依赖本地电脑上的项目目录；本地代码只用于自己开发。更新前先备份，auths/、data/、config.json 都持久化在宿主机，更新不会丢。\n　　上游项目发布新版本（最常见）：\n1. 先备份：cd /opt/wb2a && tar czf ~/wb2a-backup-$(date +%F).tar.gz auths data config.json。\n2. 拉取新镜像并重建容器：docker compose pull && docker compose up -d，不需要重新执行初始安装。\n3. 检查：docker compose ps 确认容器 Up，curl -s http://127.0.0.1:7863/healthz 返回正常，排错看 docker compose logs -f --tail 100。\n4. 同步源码（可选，上游改了配置项或挂载时做）：cd /opt/wb2a 后先 git checkout -- docker-compose.yml 还原本地端口修改，避免冲突；git pull --ff-only；SSH 隧道/反代模式再执行 sed -i 's#\"7863:7863\"#\"127.0.0.1:7863:7863\"#' docker-compose.yml，IP 直连模式保持默认即可，最后 docker compose up -d。\n5. 检查新配置项：diff -u config.example.json config.json，只把新增字段补进 config.json，不要覆盖已有 api_key，然后 docker compose restart。\n6. 固定版本与回滚：把 compose 里的镜像改为具体 tag（如 ghcr.io/misakano7545/workbuddy2api-panel:2026.11.1.905）可避免 latest 突变；回滚时改回上一个可用 tag 后执行 docker compose up -d，auths/ 和 config.json 不受影响。",
+        "tar czf ~/wb2a-backup-$(date +%F).tar.gz auths data config.json",
+      ],
+      [
+        "自己改了本地代码怎么部署",
+        "　　不要直接在服务器上改源码，否则下次 git pull 会冲突。推荐把本地改动 commit 并 push 到自己的 GitHub fork，再让服务器从 fork 构建。\n1. 方式 A（推荐）：本地推送到自己的 fork 后，在服务器 /opt/wb2a 执行 git remote add fork https://github.com/yourname/workbuddy2api-panel.git（只需一次）、git fetch fork、git checkout -B deploy fork/main。\n2. 开启源码构建：编辑 docker-compose.yml，注释掉 image: ghcr.io/... 一行，取消 build: 段注释（context: .），然后执行 docker compose up -d --build。\n3. 后续更新自己的代码：git pull fork main && docker compose up -d --build。\n4. 方式 B（本地构建镜像再传服务器）：本地执行 docker build -t workbuddy2api-panel:local --build-arg APP_VERSION=dev .，docker save workbuddy2api-panel:local | gzip > wb2a-local.tar.gz，scp wb2a-local.tar.gz root@203.0.113.10:/opt/wb2a/；服务器在 /opt/wb2a 执行 gunzip -c wb2a-local.tar.gz | docker load，把 compose 的 image 改为 workbuddy2api-panel:local，再 docker compose up -d --no-build。\n5. 更新后验证：docker compose ps 与 curl -s http://127.0.0.1:7863/healthz；异常时看 docker compose logs --tail 200 或回滚镜像标签。",
+        "docker compose pull && docker compose up -d",
+      ],
+      [
         "常见问题",
         "　　记录部署时实际遇到的几个坑和排查思路。\n1. 宝塔 8888 打不开：安全组没有放行 8888，或来源地址已经不是当前公网 IP，回控制台检查入方向规则。\n2. curl https://get.docker.com 报 Connection reset：当前网络访问该脚本不稳定，改用 Ubuntu 源 apt 安装 docker.io 与 docker-compose-v2。\n3. docker compose pull 卡在 ghcr.io：服务器直连 GitHub 容器仓库不稳定，可以重试或检查网络；仍不行时退回 GitHub Releases 的 linux-amd64.zip 二进制，用 systemd 托管运行。\n4. 面板提示「密钥无效或未填写」（401）：Key 填错或刚改过，填当前 /opt/wb2a/config.json 里的 api_key。\n5. 本地访问 127.0.0.1:7863 进的是旧实例：本地也跑着 wb2api，先退出本地实例，或把隧道本地端口换成 17863。\n6. IP 直连 7863 不通：依次检查 docker-compose.yml 是否为 7863:7863、是否重新执行 docker compose up -d、安全组是否放行 7863、ss -lntp | grep 7863 是否监听在 0.0.0.0。\n7. 容器写 auths/*.json.tmp 权限拒绝：宿主机 auths/、data/、config.json 的属主需要是 10001:10001。",
       ],
