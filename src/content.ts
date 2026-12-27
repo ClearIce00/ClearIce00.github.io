@@ -35,6 +35,42 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "05｜reverse-api-engineer：把没有 API 的网站变成可运行客户端",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-28",
+    slug: "gh-reverse-api-engineer",
+    image: "/covers/reverse-api-engineer-readme.png",
+    intro: "说出想要的数据，把没有公开 API 的网站逆向成可运行的 API 客户端。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/kalil0321/reverse-api-engineer。reverse-api-engineer（命令行名 rae）是一个把没有公开 API 的网站逆向成可运行 API 客户端的工具。\n　　你只需说出想要的数据，自己在浏览器里操作一遍或让代理代劳，rae 会读取网页背后的请求，生成对应语言的客户端代码并实际运行验证。\n1. 技术与许可：主语言为 Python，需要 Python 3.11 及以上，采用 MIT 许可证；PyPI 当前版本 0.19.0，官网为 https://reverseapi.dev。\n2. 热度数据：截至 2026-12-28 约 13,716 Star、1,267 Fork，本周新增 6,164 Star；创建于 2025-12-23，最近推送于 2026-12-27。\n3. 作者与生态：由 GitHub 用户 kalil0321 维护，账号 2021 年 10 月加入，现有 16 个公开仓库、409 名关注者；项目可配合 Claude Code、Codex、Cursor、OpenCode、Copilot 等编程代理使用。",
+        "Say what you want from a website that has no API. Browse it yourself, or let an agent do it.",
+      ],
+      [
+        "亮点一：先录请求再写代码，交付可运行的客户端",
+        "　　rae 不靠解析页面 HTML 猜数据，而是观察页面真正发出的网络请求，找到承载数据的接口后用你选择的语言写出客户端，并当场请求网站验证结果。\n　　最终交付的是一个包含客户端与 README 的文件夹，代码可以直接导入、提交或继续修改。\n1. 三种模式：agent 模式由代理自主浏览，支持 --headless；manual 模式由你在 Chrome 里亲手操作，适合需要登录或路径精确的站点；engineer 模式不重新浏览，直接基于已有录制修改或重写客户端。\n2. 十种输出语言：支持 Python、JavaScript、TypeScript、Go、Java、C#、PHP、Ruby、C 与 PowerShell，默认生成 api_client.py；其中 Python、JavaScript、TypeScript 还可额外生成 CLI 或 MCP 服务端。\n3. 附带边界说明：每个客户端的 README 会写明权限与 robots.txt、请求节奏与停止条件、User-Agent 及写操作、结果中的个人信息，提醒使用者在运行前自行确认站点条款。",
+        "rae reads the recording, writes the client and tries it.",
+      ],
+      [
+        "亮点二：可复现的录制历史与可选隔离沙箱",
+        "　　每次生成都会保存录制与历史，后续可以接着改需求，或者不重新抓包就把客户端换成另一种语言。针对隐私和权限敏感的场景，项目还提供沙箱与纯本地生成两条路径。\n1. 录制与复跑：manual 模式和启用记录的 agent 模式会把流量保存为 HAR（位于 ~/.reverse-api/runs/har/<run_id>/recording.har），用 /history 查看每次运行的 ID、费用与文件，再用 engineer 基于同一份录制加字段或换语言。\n2. 客户端体检：check 命令把首次非空结果保存为基线，之后再跑同一客户端时比对条目数量、字段消失或变空等变化，可用 --json 输出给脚本；batch 则能对一组地址并发执行同一需求并共享预算。\n3. 沙箱限制：--sandbox 把生成阶段限制在本次运行的文件夹与公开站点，支持 Claude 与 OpenCode；Linux 需要 bubblewrap 和 socat，Windows 需在 WSL 中使用。\n4. 隔离运行：--isolated 只允许 engineer 从本地 Ollama 生成客户端，不启用代理工具、不执行生成的代码，并且只向本地回环地址发请求，默认拒绝远程地址与云端模型。",
+        "Use rae on sites you are allowed to use this way, and read the code it writes before you put it to work.",
+      ],
+      [
+        "快速上手",
+        "　　仓库主体在 src/reverse_api 下：cli 存放 agent、batch、check、engineer 等命令，browser 负责 Chrome 启动、录制与 HAR 处理。\n　　engines 对接各家编程代理，isolation 实现隔离运行，checks 负责客户端体检与密钥扫描；examples 提供 apple、ashby、autoscout24、ikea 等案例，skills 目录附带代理技能说明。\n1. 安装：先安装 uv，执行 uv tool install reverse-api-engineer，再运行 reverse-api-engineer 启动交互会话；也可使用 pip install reverse-api-engineer。\n2. 连接代理：默认使用 Claude，可沿用 Claude Code 登录态或设置 ANTHROPIC_API_KEY；使用 Codex、Copilot、Antigravity 时需要安装对应扩展，例如 uv tool install 'reverse-api-engineer[codex]'，然后在 /settings 中选择。\n3. 准备浏览器：manual 模式要求本机安装 Google Chrome，也可改用 Playwright 的 Chromium；agent 模式需要 Node.js 20.19 及以上与 npm，加 --headless 即可免配置使用空白浏览器。\n4. 一次最小流程：运行 reverse-api-engineer 后输入需求，例如 List the products at https://example.com/catalog with their prices and currencies.；按 Shift+Tab 切到 manual 手动完成搜索、翻页和打开详情，关闭窗口后即可得到客户端目录。\n5. 非交互调用：agent 模式可在命令行直接给出起点与需求，先用 --dry-run 检查环境，或加 --json 让脚本读取结构化结果。",
+        "reverse-api-engineer agent --headless -u https://example.com/jobs -p \"All the open jobs, with title, team and location\"",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　适合需要定期从没有 API 的招聘站、商店、赛程表或内部看板取数的开发者，也适合希望让编程代理完成接口逆向的团队。\n1. 系统与状态：支持 Apple 芯片 macOS、Linux 与 64 位 Windows，不支持 Intel Mac 和 32 位 Windows；项目在 PyPI 标注为 Beta 阶段，接口与默认行为可能调整。\n2. 模型费用：生成过程依赖 Claude、Codex 等模型，可用 --max-cost 或 --max-total-cost 控制单次与批量预算，但实际花费仍受任务复杂度影响。\n3. 合规与隐私：官方要求只对允许这种用法的站点使用 rae，并在投入生产前阅读生成的代码；录制包含 cookies 与输入内容且会交给模型读取，重要站点建议用测试账号或改用隔离运行。\n4. 运行限制：C 语言客户端需要带 libcurl 头文件的 POSIX 工具链；sandbox 只在生成阶段生效，后续 run 与 check 都在沙箱外执行。",
+        "rae runs on your machine with the agents you already use: Claude, Codex, Cursor, Copilot, OpenCode and others.",
+      ],
+    ],
+  },
+  {
     title: "01｜workbuddy2api-panel：华为云 Flexus L 部署记录",
     topic: 0,
     icon: "book",
