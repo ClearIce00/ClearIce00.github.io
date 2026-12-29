@@ -35,6 +35,41 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "06｜Horizon：用 AI 聚合信息并生成个性化每日简报",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-29",
+    slug: "gh-horizon",
+    image: "/covers/horizon-readme.png",
+    intro: "聚合多类信息源，按个人画像筛选去重并生成多语言新闻简报。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/Thysrael/Horizon。Horizon 是一个个人 AI 新闻雷达，把 RSS、社区、社交平台和 GitHub 等来源聚合起来，按兴趣筛选、整理上下文，再通过简报或通知送到用户常用的地方。它希望减少信息噪声，让每天阅读更贴合个人关注点。\n1. 技术与许可：主语言为 Python，采用 MIT 许可证；仓库创建于 2026-02-20，最近推送于 2026-12-29。\n2. 热度数据：截至 2026-12-29，仓库共获得 22,928 Star、2,987 Fork；GitHub Trending 显示今日新增 1,853 Star、本周新增 6,163 Star。\n3. 项目版本与主页：README 最新更新列出 v2.1.0，新增 Bluesky、GitHub Trending 与企业微信投递；项目主页为 https://www.horizon1123.top。",
+        "Enjoy the News itself. Leave others to Horizon",
+      ],
+      [
+        "亮点一：不同内容使用不同编辑画像",
+        "　　Horizon 的 Processing Profiles 把「收什么」和「怎么写」拆成可复用的编辑规则。科技新闻可以补背景与影响，工程文章可以提炼方案和可迁移经验，财经内容则可按自己的关注点组织摘要。\n1. 自定义评分：画像可定义 0–10 分的评分标准，并单独设置入选阈值；同一主题的重复报道还能按画像合并。\n2. 自定义输出：通过 Markdown 提示词与 JSON 区块定义摘要、背景、解决方案或行动要点，不需要为了改编辑标准去改 Python 代码。\n3. 灵活分配：可以把画像固定给某个来源，也可以交给 AI 自动匹配；还可设置总条数、分类或画像配额，减少高频主题挤占整份简报。",
+        "Profiles define what belongs, what's worth keeping, and what to write.",
+      ],
+      [
+        "亮点二：多源采集后再补充上下文",
+        "　　项目覆盖 RSS / Atom、Hacker News、Reddit、Telegram、X、Bluesky、Mastodon、GitHub、OpenBB、GDELT 和 Google News 等来源。不同来源各有取数方式，例如 X 支持通过 Apify 或 Playwright 获取用户时间线，而关键词搜索使用 Apify。\n1. 过滤与去重：候选内容进入画像评分、阈值过滤、主题去重和配额平衡流程，再按画像生成本地化内容区块。\n2. 补充信息：处理阶段可以搜索过往简报、查找网页背景或纳入社区讨论，让重要条目不只停留在标题摘要。\n3. 多种投递：结果可保存为 Markdown、发布到 GitHub Pages，也可通过邮件、微信或 webhook 推送到飞书、钉钉、Slack、Discord 等渠道。",
+        "Each collected item routes to one profile, goes through scoring, threshold filtering, topic deduplication, and quota balancing.",
+      ],
+      [
+        "快速上手",
+        "　　仓库主要目录包括 src/（程序实现）、profiles/（编辑画像）、data/（配置与简报状态）、docs/（文档）和 tests/（测试）。CLI 工作流适合先本地配置数据源，再按需运行；也可以安装 Agent Skill，让编程助手协助配置与运行。\n1. 准备环境：CLI 需要 Python 3.11.5 及以上，README 推荐使用 uv 管理依赖。\n2. 安装项目：执行 git clone https://github.com/Thysrael/Horizon.git，进入 Horizon 目录后运行 uv sync。\n3. 生成配置：运行 uv run horizon-wizard，按交互问题填写兴趣，向导会生成 data/config.json。\n4. 生成简报：运行 uv run horizon；默认读取最近 24 小时内容，结果写入 data/summaries/。也可用 npx skills add Thysrael/Horizon --skill horizon -g 将技能装入支持的 AI 助手。",
+        "uv run horizon-wizard\nuv run horizon",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　Horizon 适合想把多个订阅源汇总到每日简报的开发者、研究者和内容创作者，也适合希望用自然语言维护筛选标准、并把结果发送到现有阅读渠道的个人用户。\n1. 需要准备 AI 配置：项目提供多种 AI 供应商与模型配置方式；API Key 应放在环境变量或本地 .env 中，配置文件可引用变量名，不要把真实密钥提交到仓库。符合条件的 ChatGPT 订阅用户也可按文档选择 openai-chatgpt 登录方式。\n2. 部分来源依赖额外条件：例如 X 的 Playwright 时间线需要浏览器和系统依赖，OpenBB 需安装可选 extra；不同来源的访问方式与限制应按配置指南确认。\n3. 定时任务需自行配置：README 提供 GitHub Actions 日报工作流模板，默认文件名带 .disabled 后缀；要启用自动运行，需要按说明改名并完成配置。\n4. 输出仍需核对：评分、摘要和背景由所选模型及画像规则共同影响，金融或研究类内容应回到原始来源核验，不能把自动生成简报当作事实来源。",
+      ],
+    ],
+  },
+  {
     title: "05｜reverse-api-engineer：把没有 API 的网站变成可运行客户端",
     topic: 2,
     icon: "github",
