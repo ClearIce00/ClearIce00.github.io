@@ -35,6 +35,42 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "07｜NOCA：在隔离环境中编排桌面、浏览器与终端代理",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-30",
+    slug: "gh-noca",
+    image: "/covers/noca-readme.png",
+    intro: "NVIDIA 开源的计算机使用代理实验工具，支持隔离环境与多桌面任务编排。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/NVIDIA/NOCA。NOCA 是 NVIDIA 面向研究者开源的计算机使用代理实验工具，覆盖桌面应用、浏览器和终端。它把任务放进隔离目标机，研究者可以配置模型、查看工具审批、回放动作并检查结果。\n1. 技术与许可：仓库主语言为 Python，CLI 使用 Go，采用 Apache-2.0 许可证；项目主页为 https://docs.nvidia.com/noca/docs/overview。\n2. 热度数据：截至 2026-12-30，仓库有 14,374 Star、1,292 Fork、134 个开放 Issue；GitHub Trending 显示本周新增 7,304 Star，最近推送于 2026-12-29。\n3. 研究范围：README 将重点归纳为安全控制、规划与执行、模型配置、任务分析四类，仓库还提供架构说明、CLI 文档和可重复实验案例。",
+        "Run AI agents across multiple desktops from one terminal.",
+      ],
+      [
+        "亮点一：把代理沙箱与目标机器分开",
+        "　　NOCA 的核心设计是把代理运行环境和被操作的目标机器拆开。代理运行在 NVIDIA OpenShell 沙箱中，桌面、浏览器和终端控制器则位于目标机，双方通过 HTTPS 工具服务连接。\n1. 权限边界：OpenShell 负责文件系统与网络访问策略，代理沙箱不直接等同于目标桌面；研究者可以单独观察并调整两侧的权限。\n2. 凭证隔离：CLI 路由模型请求，把供应商凭证留在沙箱之外，避免把模型密钥直接交给代理运行环境。\n3. 可审计过程：任务状态、执行事件、工具审批和输入请求都会保存，运行中可以查看日志、回复代理请求或控制任务继续执行。",
+        "The target machine is separate from the agent sandbox.",
+      ],
+      [
+        "亮点二：一套实验流程覆盖多种模型与任务",
+        "　　NOCA 把规划、执行和评估拆成不同角色。规划器提出步骤，执行器调用 computer、browser 或 terminal 工具，评估器根据任务要求检查结果，便于研究不同模型配置下的行为差异。\n1. 多模型配置：规划与执行角色可以使用不同的 OpenAI 兼容端点，评估器沿用规划模型配置，仓库不捆绑模型权重。\n2. 直接控制模式：除了让模型决定下一步，还可以连接 MCP 服务，或使用 Lite mode 发送不经过模型的控制请求。\n3. 重复实验：examples/demos/ 中提供任务提示、输入文件、环境设置、模型设置和预期结果，适合把一次演示扩展成可重复的评估流程。\n4. 结果参照：README 收录 OSWorld、WebArena-Verified、MyPCBench 和 WeaveBench 的运行结果，并明确标注模型、任务数量和指标。",
+        "The code, setup guides and example runs support experimentation and evaluation.",
+      ],
+      [
+        "快速上手",
+        "　　仓库按运行职责组织：CLI 文档位于 docs/cli，Python 代理位于 agent/，目标机服务负责桌面、浏览器和终端控制，hosted_docs/ 保存文档站内容，examples/demos/ 提供可重复实验。\n1. 先读快速开始：从仓库 README 的 quickstart 进入环境配置，完成 NOCA、OpenShell 和目标机之间的连接。\n2. 运行首个任务：按 quickstart 执行一个桌面观察任务，随后查看代理回答、事件日志和记录的动作。\n3. 选择示例：进入 examples/demos/README.md，挑选照片调色、网页订票、CAD 重建或其他任务，按案例说明准备输入和模型设置。\n4. 检查结果：在任务结束后查看保存的结果、事件与审计记录；若要研究代理行为，可进一步阅读 agent/docs/architecture.md、预算与审计指南以及 CLI 协议说明。",
+        "Start with the quickstart to set up NOCA, run your first task, and inspect its answer and recorded actions.",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　NOCA 适合研究计算机使用代理的开发者、需要比较模型行为的评估团队，以及希望把桌面、浏览器和终端任务放进可审计隔离环境的实验者。\n1. 实验性质：README 将 NOCA 定位为 experimental toolkit，使用者应把示例结果视作特定模型、任务和环境下的记录，不能直接推断所有场景的成功率。\n2. 环境门槛：完整流程依赖 OpenShell、目标机服务、虚拟机或 SSH 连接，部署前需要理解沙箱策略、凭证存储和网络访问配置。\n3. 权限边界：任务可能操作真实桌面、浏览器和终端，必须使用专门的测试环境、最小权限账号与可回滚数据，并在运行前审查工具审批策略。\n4. 结果核验：代理动作、模型判断与目标机状态都应查看记录后再接受结果，涉及文件修改、外部提交或账号操作时尤其需要人工确认。",
+        "NOCA is an experimental toolkit for researchers studying secure computer use by AI agents.",
+      ],
+    ],
+  },
+  {
     title: "06｜Horizon：用 AI 聚合信息并生成个性化每日简报",
     topic: 2,
     icon: "github",
