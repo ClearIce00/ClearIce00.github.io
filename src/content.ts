@@ -35,6 +35,39 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "08｜MinerU：把复杂 PDF 和办公文档转成可检索的数据",
+    topic: 2,
+    icon: "github",
+    date: "2026-12-31",
+    slug: "gh-mineru",
+    image: "/covers/mineru-readme.png",
+    intro: "把 PDF、扫描件和办公文档转成 Markdown 与结构化数据。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/opendatalab/MinerU 。MinerU 由 OpenDataLab 发布，用于把复杂文档转成 Markdown 和结构化数据。它适合放在知识库入库之前，先整理文本、表格、公式和插图，再交给下游工具。\n1. 热度：截至 2026-12-31，仓库有 89,517 Star、7,215 Fork；GitHub Trending 显示今日新增 487 Star、本周新增 3,455 Star。\n2. 技术与更新：仓库主语言为 Python，最近推送于 2026-12-30；README 的版本亮点介绍了 MinerU 4.5。\n3. 许可证：README 说明仓库采用基于 Apache 2.0 并附加条件的 MinerU Open Source License，不能直接当作标准 Apache 2.0 使用。",
+        "Make complex documents AI-ready",
+      ],
+      [
+        "亮点一：不只提取文字，还还原文档结构",
+        "　　从 PDF 复制文字时，双栏论文可能读错顺序，跨页表格也容易断开。MinerU 在 README 的示意图里展示了跨页拼接正文和表格，并从同一份 PDF 中提取插图和公式。\n1. 扫描件处理：对扫描件和文档图片运行 OCR；4.5 还支持自动纠正扫描和拍摄造成的倾斜与透视变形。\n2. 原生格式解析：Microsoft Office、WPS Office、OpenDocument 和 Apple iWork 文件无须先转成 PDF，也支持 EPUB、LaTeX 和网页文档。\n3. 按用途选择产物：Markdown 适合先人工查看，结构化 JSON 更便于程序接入。准备检索数据时，可先比对表格和公式，再决定如何切分内容。",
+      ],
+      [
+        "亮点二：一次转换与持续查阅分开",
+        "　　只想把一份 PDF 转成 Markdown，不需要先搭建文档库服务。要反复查阅一批资料时，则可以使用本地文档库 Doclib，利用缓存和搜索定位原文，再按页查看。\n1. 一次性转换：mineru-kit parse 默认处理 PDF 全部页面，可以直接导出 Markdown，也支持导出 middle_json。\n2. 分页阅读：文档库命令 mineru parse 默认请求 PDF 前 10 页；后续可根据返回的页范围与游标继续读取。\n3. 跨文档检索：Doclib 支持搜索已索引的内容，也可以读取已缓存的位置，适合让助手先查条款，再引用对应页码或段落。",
+      ],
+      [
+        "快速上手",
+        "　　仓库的 pyproject.toml 将 mineru 命令指向 mineru.cli.main:main，README 则用 mineru-kit 演示单文件转换。第一次试用可以选一份同时含正文与表格的公开 PDF，检查导出结果是否容易复核。\n1. 准备环境：项目支持 Python 3.11 至 3.14；README 示例先运行 pip install uv，再用 uv venv .mineru --python 3.12 创建虚拟环境。\n2. 安装工具：激活虚拟环境后，运行 uv pip install -U \"mineru>=4.0,<5\" 安装稳定的 4.x 版本。\n3. 运行转换：执行 mineru-kit parse document.pdf -o document.md --tier standard，再对照原文件检查段落顺序、表头和公式。首次运行可能下载模型。",
+        "mineru-kit parse document.pdf -o document.md --tier standard",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　MinerU 适合处理论文、扫描档案或混合办公格式的开发者，尤其是需要把同一批原始材料送入全文检索、知识库或问答系统的团队。它解决的是解析环节，不替代对原文的核验。\n1. 评估档位：项目提供 flash、basic、standard 和 advanced。选型时用自己的样本比较质量、耗时与资源占用，不必一开始就选择最高档。\n2. 区分本地与在线：基础包支持本地 CPU 推理；在线演示适合用公开样本试效果，内部合同和报告应优先留在获授权的本地环境。\n3. 先抽查再批量入库：优先核对低清扫描件、跨页表格与公式，确认输出没有错列、漏项或读序颠倒，再扩展到整批文件。",
+      ],
+    ],
+  },
+  {
     title: "07｜NOCA：在隔离环境中编排桌面、浏览器与终端代理",
     topic: 2,
     icon: "github",
