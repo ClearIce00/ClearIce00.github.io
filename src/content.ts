@@ -35,6 +35,38 @@ const feishu: Note[] = [
 ];
 const local: Note[] = [
   {
+    title: "10｜Agent Sprite Forge：让编程助手制作可导入引擎的 2D 游戏素材",
+    topic: 2,
+    icon: "github",
+    date: "2027-01-02",
+    slug: "gh-agent-sprite-forge",
+    image: "/covers/agent-sprite-forge-readme.webp",
+    intro: "用编程助手制作角色、动画与地图，并导出到游戏引擎。",
+    sections: [
+      [
+        "项目速览",
+        "　　仓库地址：https://github.com/0x0funky/agent-sprite-forge 。游戏角色的概念图好看，不代表能直接做成动画。这套技能让编程助手先确认角色外观，再把它做成带时序的帧图、精灵表或地图。\n1. 热度：截至 2027-01-02，仓库有 16,538 Star、1,344 Fork；GitHub Trending 显示本周新增 8,531 Star。\n2. 仓库由 0x0funky 账号发布，主语言是 Python，采用 MIT 许可证，最近推送于 2027-01-01。\n3. 本地工具依赖 NumPy、Pillow 和 SciPy。README 列出的宿主包括 Codex、Grok、Antigravity 和 Claude Code；按项目说明，Claude Code 负责指导与检查，出图仍需搭配前三者之一。",
+      ],
+      [
+        "亮点一：先定角色原图，再选择动画路径",
+        "　　先确认角色的比例、朝向与画风，再做待机、跑动和攻击，比生成完一批动作后才发现角色画错更容易返工。README 还用同一场战斗展示八种画风；这些是样例，而不是固定模板。\n1. 从文字设计动作：用 $generate2dsprite 描述蓄力、出手、收势，让图像模型先设计关键姿势及中间帧，不必先录视频或搭骨骼。\n2. 从片段参考动作：README 也展示了用 $video2dsprite 等技能配合，从短片选取动作参考，再按角色原有的像素网格绘制。可以先看选帧，确认动作节奏再继续。\n3. 导出前检查背景、像素网格、尺寸和时序。脚底滑动或个别帧走样时，先定位问题帧，不必把整套动作重画一遍。",
+      ],
+      [
+        "亮点二：区分引擎素材和浏览器试玩",
+        "　　预览里的跑动看起来顺畅，并不意味着素材能直接接入游戏。这个项目把带时序的精灵帧、带碰撞的地图和可试玩的单页分别作为交付物，方便按开发阶段选择。\n1. 做角色时，可输出 PNG 帧和带时序的精灵表，也可面向 Aseprite 或 Godot 4 导出。不妨先在目标项目验证一套待机或跑动，再批量生产。\n2. 做地图时，文档列出了 Tiled、Godot 4 和 LDtk 的地图与碰撞支持。导入后可以先验证一道墙能否挡住角色，避免只凭截图判断地图可用。\n3. 需要分享试玩时，可生成单个 HTML 文件。README 展示了会起风、流水或亮灯的地图；这类页面不等同于可编辑的游戏引擎工程。",
+      ],
+      [
+        "快速上手",
+        "　　仓库的 skills/ 放置各项技能，tools/install_skills.py 负责把技能装进选定宿主的目录，requirements.txt 列出 Python 依赖。以下是 README 给出的 Codex 手动安装路径。\n1. 运行 git clone https://github.com/0x0funky/agent-sprite-forge.git ，再用 cd agent-sprite-forge 进入仓库。\n2. 运行 python -m pip install -r requirements.txt，再执行下方命令安装技能。\n3. 打开一个新会话，在已登录的 Codex 中用 $generate2dsprite 描述角色、视角与朝向，请它先展示候选原图；挑中一张后，再让它制作动作并导出到 Godot。",
+        "python tools/install_skills.py --apply --host codex",
+      ],
+      [
+        "适合谁 / 注意事项",
+        "　　它适合做独立游戏原型或参加 Game Jam 的开发者：先用一个角色和一小块地图验证玩法，再决定哪些素材值得继续打磨。首轮只做一套动作，更容易看清生成和修帧的成本。\n1. README 指出，自动检查无法判断手部和脸部画得是否正确。逐帧看关键姿势，再按游戏速度预览，检查握持、脚底接触和角色轮廓。\n2. 按 README，处理视频片段需要 ffmpeg 5.1 或更新版本；HD-2D 战斗和横版卷轴场景需要 Blender 4.2 或更新版本。\n3. 可试玩页面只在一台 Windows 电脑上的 Chrome 和 Edge 测试过。若要给移动端玩家使用，先在目标设备验证画面和操作。",
+      ],
+    ],
+  },
+  {
     title: "09｜UI UX Pro Max Skill：让编程助手先定设计规则再写界面",
     topic: 2,
     icon: "github",
